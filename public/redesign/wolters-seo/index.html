@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blitz gegen Wolters</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, two-colour duel (Blitz = green, Wolters = blue) carried through every chart. */
+:root{
+  --bg:#f6f7f9; --surface:#fff; --fg:#17202b; --muted:#5b6675; --line:#dde2e8;
+  --blitz:#1f7a4d; --blitz-soft:#dff2e8; --wol:#1f5fa8; --wol-soft:#e3edf8;
+  --bad:#c2410c; --bad-soft:#fdeadf; --warn:#b7791f; --warn-soft:#fbf1dc; --grey:#94a0ad;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11161d; --surface:#18202a; --fg:#e6ebf1; --muted:#9aa6b4; --line:#2a3542;
+  --blitz:#5cc38f; --blitz-soft:#163126; --wol:#6aa5ea; --wol-soft:#1b2d44;
+  --bad:#f08a5d; --bad-soft:#3a2219; --warn:#e3b45a; --warn-soft:#352a16; --grey:#6b7886; color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.6vw,26px);font-weight:700}
+h3{font-size:15px;font-weight:700}
+p{margin:0;max-width:70ch}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.88em}
+.num{font-variant-numeric:tabular-nums}
+header{padding-top:40px;display:flex;flex-direction:column;gap:14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who>div{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.who .b{background:var(--blitz-soft);border-left:5px solid var(--blitz)}
+.who .w{background:var(--wol-soft);border-left:5px solid var(--wol)}
+.who strong{font-family:var(--f-display);font-size:18px}
+.who span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.who{grid-template-columns:1fr}}
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 16px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px}
+section{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-head .n{font-family:var(--f-mono);color:var(--muted);font-weight:600;font-size:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cols>*{min-width:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.c,th.c{text-align:center}
+th.b{color:var(--blitz)} th.w{color:var(--wol)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.p-top{background:var(--blitz-soft);color:var(--blitz)}
+.p-mid{background:var(--warn-soft);color:var(--warn)}
+.p-out{background:var(--bad-soft);color:var(--bad)}
+.p-1w{background:var(--wol-soft);color:var(--wol)}
+
+/* duel rows */
+.duel{display:flex;flex-direction:column;gap:14px}
+.d{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;align-items:center}
+.d .lab{font-size:13.5px;font-weight:600}
+.d .lab small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.d .rows{display:flex;flex-direction:column;gap:4px}
+.r{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center}
+.r .t{height:16px;background:var(--line);border-radius:3px;overflow:hidden}
+.r .t span{display:block;height:100%}
+.r.b .t span{background:var(--blitz)} .r.w .t span{background:var(--wol)}
+.r .v{font-family:var(--f-mono);font-size:13px;font-weight:600;text-align:right}
+.r.b .v{color:var(--blitz)} .r.w .v{color:var(--wol)}
+@media (max-width:620px){.d{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10.5px}
+svg .lbl{fill:var(--fg);font-size:11.5px;font-weight:600}
+.stackrow{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;font-size:13px}
+.stack{display:flex;height:30px;border-radius:6px;overflow:hidden}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-mono);font-size:11.5px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden}
+ul.clean{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.foot{color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Intern · Vergleich am selben Tag · 25.11.2026</span>
+  <h1>Blitz gegen Wolters, jeder auf seinem Kernthema</h1>
+  <p>Gleicher Tag, gleiches Werkzeug (DataForSEO), gleiche Methode: Suche mobil vom Firmensitz aus, Maps-Raster mit 9 Punkten. Beide Hauptbegriffe haben exakt dieselbe Nachfrage, <b>2.400 Suchen im Monat</b>.</p>
+  <div class="who">
+    <div class="b"><strong>Blitz · Entrümpelung</strong><span>blitz-hamburg.de · Holzmühlenstraße 98, Hamburg-Wandsbek</span><span>„entrümpelung hamburg“ · 2.400/Monat · CPC 21,23 €</span></div>
+    <div class="w"><strong>Wolters · Umzug</strong><span>umzugsmeister-wolters.de · Podbielskistraße 177, Hannover</span><span>„umzugsunternehmen hannover“ · 2.400/Monat · CPC 12,44 €</span></div>
+  </div>
+  <div class="callout"><strong>Kurz gesagt</strong><span>Wolters hat <b>32-mal so viele verlinkende Domains</b> und mehr Bewertungen. Blitz hat <b>28-mal so viele Top‑10‑Keywords</b> und steht organisch auf Platz 1. In Maps gewinnt Wolters an seiner Tür, das liegt an Bewertungen und Nähe. Organisch hat Blitz mit Inhalten gewonnen, die Links von Wolters haben dort nichts gebracht.</span></div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="n">01</span><h2>Die Zahlen nebeneinander</h2></div>
+  <div class="panel duel" id="duel"></div>
+  <p style="font-size:12.5px;color:var(--muted)">Keywords und Top 10/Top 3: DataForSEO Labs, Deutschland, November 2026. Links: DataForSEO Backlinks. Bewertungen: Google Maps am 25.11.2026.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="n">02</span><h2>Verlauf: Keywords in den Top 10 pro Monat</h2></div>
+  <p>Wolters stieg während seiner Kauf-Welle auf 18 und fiel wieder auf 4. Blitz wuchs nach dem Relaunch am 03.05.2026 mit Inhalten stetig auf 112, mit 10 verlinkenden Domains.</p>
+  <div class="panel">
+    <div class="legend" style="margin-bottom:10px"><span><i style="background:var(--blitz)"></i>Blitz (Entrümpelung)</span><span><i style="background:var(--wol)"></i>Wolters (Umzug)</span></div>
+    <div class="tbl"><svg id="trend" viewBox="0 0 900 320" style="width:100%;min-width:620px;height:auto" role="img" aria-label="Top-10-Keywords pro Monat, Blitz und Wolters"></svg></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="n">03</span><h2>Vom eigenen Firmensitz aus gesucht (mobil, heute)</h2></div>
+  <div class="cols">
+    <div class="panel tbl">
+      <table><thead><tr><th class="b">Blitz · Suche</th><th class="c">Lokaler Block</th><th class="c">Organisch</th></tr></thead><tbody id="tb"></tbody></table>
+    </div>
+    <div class="panel tbl">
+      <table><thead><tr><th class="w">Wolters · Suche</th><th class="c">Lokaler Block</th><th class="c">Organisch</th></tr></thead><tbody id="tw"></tbody></table>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">Momentaufnahme, Tiefe 30. Bei „umzugsunternehmen hannover“ stand Wolters früher am selben Tag auf #16, in Labs auf #13. Seine organische Position schwankt also um 15–30. Blitz liegt laut Search Console im Schnitt bei 7–8 für „entrümpelung hamburg“; die #1 hier ist der Blick aus Wandsbek.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="n">04</span><h2>Maps: beide gewinnen nur in ihrer Nähe</h2></div>
+  <p>Suche nach dem Kernbegriff an 9 Punkten der jeweiligen Stadt. Keiner von beiden ist stadtweit sichtbar. Wolters steht an seiner Adresse auf Platz 1, an den anderen 8 Punkten fehlt er. Blitz erscheint an 3 von 9 Punkten (#2 Wandsbek, #4 Barmbek, #4 Billstedt).</p>
+  <div class="cols">
+    <div class="panel"><h3 style="color:var(--blitz);margin-bottom:10px">Blitz · „entrümpelung“ · 105 Bewertungen</h3><div class="tbl"><svg id="gb" viewBox="0 0 420 300" style="width:100%;min-width:300px;height:auto"></svg></div></div>
+    <div class="panel"><h3 style="color:var(--wol);margin-bottom:10px">Wolters · „umzugsunternehmen“ · 130 Bewertungen</h3><div class="tbl"><svg id="gw" viewBox="0 0 420 300" style="width:100%;min-width:300px;height:auto"></svg></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="n">05</span><h2>Woraus die Websites bestehen</h2></div>
+  <p>Blitz hat weniger Seiten, aber vier Arten von Seiten. Wolters' Website besteht zu 82 % aus Stadtseiten nach demselben Muster, ohne Ratgeber und ohne echte Projektseiten.</p>
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <div class="stackrow"><b style="color:var(--blitz)">Blitz · 61</b><div class="stack" id="sb"></div></div>
+    <div class="stackrow"><b style="color:var(--wol)">Wolters · 79</b><div class="stack" id="sw"></div></div>
+    <div class="legend" id="sl"></div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:10px">Wofür Blitz in den Top 3 steht (Auswahl, Labs)</h3>
+    <div class="tbl"><table><thead><tr><th>Suche</th><th class="c">Platz</th><th class="c">Suchen/Monat</th><th>Seitentyp</th></tr></thead><tbody>
+      <tr><td>sperrmüll hamburg</td><td class="c">2</td><td class="c num">6.600</td><td>Ratgeber</td></tr>
+      <tr><td>sperrmüll stadtreinigung hamburg</td><td class="c">3</td><td class="c num">1.300</td><td>Ratgeber</td></tr>
+      <tr><td>entrümpelung preisliste</td><td class="c">3</td><td class="c num">720</td><td>Kostenratgeber</td></tr>
+      <tr><td>steine entsorgen</td><td class="c">3</td><td class="c num">590</td><td>Ratgeber</td></tr>
+      <tr><td>kostenloser sperrmüll hamburg</td><td class="c">1</td><td class="c num">480</td><td>Ratgeber</td></tr>
+      <tr><td>entrümpelung hamburg kosten</td><td class="c">3</td><td class="c num">140</td><td>Kostenratgeber</td></tr>
+      <tr><td>haushaltsauflösung altona</td><td class="c">3</td><td class="c num">40</td><td>Stadtteilseite</td></tr>
+    </tbody></table></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">Wolters steht heute für kein Keyword in den Top 3 (Labs, November).</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="n">06</span><h2>Was das für das Angebot an Wolters heißt</h2></div>
+  <div class="panel"><ul class="clean">
+    <li><b>Seine Stärke ist Maps, nicht die Website.</b> 130 Bewertungen und #1 im lokalen Block für alle sechs Umzug-Suchen. Für Entrümpelung fehlt ihm nur die Profilkategorie, um diese Stärke mitzunehmen.</li>
+    <li><b>Organisch hat er trotz 325 Domains nichts erreicht.</b> Blitz kam mit 10 Domains auf Platz 1. Mehr Links kaufen ist der falsche Hebel, und der Vergleich zeigt ihm das an seinem eigenen Kernthema.</li>
+    <li><b>Der Weg von Blitz ist übertragbar:</b> eine Seite pro Suchabsicht, Kosten- und Ratgeberseiten für Hannover (Sperrmüll Hannover hat 2.900 Suchen/Monat), echte Projektseiten mit Fotos, wenige gute Stadtteilseiten statt 65 Kopien.</li>
+    <li><b>Zeitrahmen:</b> Blitz brauchte vom Relaunch (Mai) bis zum Hauptbegriff auf Seite 1 etwa 5–6 Monate. Die ersten Top‑3‑Plätze kamen bei Long-Tail und Ratgebern. Das passt zu Stufe A/B im Angebot, nicht zu einer Garantie für den Hauptbegriff.</li>
+  </ul></div>
+  <div class="callout"><strong>Nicht an Wolters weitergeben</strong><span>Die Seite enthält Blitz-Kundendaten (Search Console, Bewertungen, Struktur). Für Wolters höchstens anonymisiert: „ein Hamburger Entrümpler, den wir betreuen“.</span></div>
+</section>
+
+<div class="foot">
+  <span>Rohdaten: <span class="mono">tools/dataforseo/wolters/data/dfs/</span> (Schritt 9 in <span class="mono">dfs.py</span>: <span class="mono">blitz_*</span>, <span class="mono">bench_*</span>, <span class="mono">bmaps_*</span>). Blitz Search Console: Bericht vom 14.11.2026.</span>
+  <span>Blitz-Labs-Daten beginnen im Dez. 2025 (vorher keine Rankings). Labs ist eine Schätzung von DataForSEO, keine Search Console.</span>
+</div>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg",css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const de=n=>n.toLocaleString("de-DE");
+
+/* 01 duel */
+const duel=[
+ ["Keywords in Google","Labs, Nov. 2026",217,25],
+ ["davon Top 10","",112,4],
+ ["davon Top 3","",10,0],
+ ["Geschätzte Besuche/Monat","Labs ETV",439,16],
+ ["Hauptbegriff, Position","Labs Deutschland",10,13,"pos"],
+ ["Verlinkende Domains","Backlinks",10,325,"bad"],
+ ["Davon gekauft (Linkschema)","eigene Analyse",0,201,"bad"],
+ ["Google-Bewertungen","beide 5,0",105,130],
+ ["Seiten in der Sitemap","",61,79]];
+const box=document.getElementById("duel");
+duel.forEach(([l,s,b,w,k])=>{const m=Math.max(b,w)||1;const fb=k==="pos"?(20-b)/20:b/m,fw=k==="pos"?(20-w)/20:w/m;
+  const d=document.createElement("div");d.className="d";
+  d.innerHTML=`<div class="lab">${l}${s?`<small>${s}</small>`:""}</div><div class="rows">
+   <div class="r b"><span class="t"><span style="width:${Math.max(.5,fb*100)}%"></span></span><span class="v">${k==="pos"?"#":""}${de(b)}</span></div>
+   <div class="r w"><span class="t"><span style="width:${Math.max(.5,fw*100)}%"></span></span><span class="v">${k==="pos"?"#":""}${de(w)}</span></div></div>`;box.appendChild(d)});
+
+/* 02 trend */
+const months=["09/25","10","11","12","01/26","02","03","04","05","06","07","08","09","10","11"];
+const blitz=[null,null,null,0,0,0,0,1,3,5,15,34,75,112,112];
+const wol=[3,2,4,2,2,9,18,17,18,15,12,8,5,4,4];
+const s=document.getElementById("trend");
+const L=44,R=870,T=20,B=270,W=R-L,H=B-T,step=W/(months.length-1),y=v=>B-v/120*H,x=i=>L+i*step;
+[0,30,60,90,120].forEach(v=>{el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:css("--line")},s);el("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},s).textContent=v});
+months.forEach((m,i)=>el("text",{x:x(i),y:B+18,"text-anchor":"middle"},s).textContent=m);
+el("rect",{x:x(5),y:T,width:step*3,height:H,fill:css("--wol-soft")},s);
+el("text",{x:x(5)+6,y:T+14,class:"lbl",fill:css("--wol")},s).textContent="Wolters kauft Links";
+el("line",{x1:x(8),x2:x(8),y1:T,y2:B,stroke:css("--blitz"),"stroke-dasharray":"4 4"},s);
+el("text",{x:x(8)+6,y:T+30,class:"lbl",fill:css("--blitz")},s).textContent="Blitz-Relaunch 03.05.";
+function line(arr,c){const p=arr.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+  el("path",{d:"M"+p.map(q=>q.join(",")).join("L"),fill:"none",stroke:c,"stroke-width":3,"stroke-linejoin":"round"},s);
+  p.forEach(q=>el("circle",{cx:q[0],cy:q[1],r:3.2,fill:c},s));return p}
+const pb=line(blitz,css("--blitz")),pw=line(wol,css("--wol"));
+el("text",{x:pb[pb.length-1][0]-6,y:pb[pb.length-1][1]-10,"text-anchor":"end",class:"lbl",fill:css("--blitz")},s).textContent="112";
+el("text",{x:x(6),y:y(18)-10,"text-anchor":"middle",class:"lbl",fill:css("--wol")},s).textContent="18";
+el("text",{x:pw[pw.length-1][0]-6,y:pw[pw.length-1][1]-10,"text-anchor":"end",class:"lbl",fill:css("--wol")},s).textContent="4";
+
+/* 03 tables */
+const P=v=>v===1?'<span class="pill p-top">#1</span>':v&&v<=3?`<span class="pill p-top">#${v}</span>`:v&&v<=10?`<span class="pill p-mid">#${v}</span>`:v?`<span class="pill p-mid">#${v}</span>`:'<span class="pill p-out">–</span>';
+const tb=[["entrümpelung hamburg",2400,2,1],["haushaltsauflösung hamburg",1000,1,null],["wohnungsauflösung hamburg",590,1,null],["entrümpelungsfirma hamburg",210,1,null],["kellerentrümpelung hamburg",20,null,null],["entrümpelung",12100,1,null]];
+const tw=[["umzugsunternehmen hannover",2400,1,null],["umzug hannover",880,1,null],["umzugsfirma hannover",260,1,null],["umzugsunternehmen",14800,1,null],["privatumzug hannover",70,1,null],["firmenumzug hannover",90,1,null]];
+const rows=a=>a.map(r=>`<tr><td><span class="mono">${r[0]}</span><br><span style="font-size:11.5px;color:var(--muted)">${de(r[1])}/Monat</span></td><td class="c">${P(r[2])}</td><td class="c">${P(r[3])}</td></tr>`).join("");
+document.getElementById("tb").innerHTML=rows(tb);document.getElementById("tw").innerHTML=rows(tw);
+
+/* 04 grids */
+function grid(id,pts,c,bbox){const g=document.getElementById(id);
+  const [la0,la1,lo0,lo1]=bbox,X=lo=>30+(lo-lo0)/(lo1-lo0)*360,Y=la=>30+(la1-la)/(la1-la0)*230;
+  pts.forEach(([n,la,lo,pos])=>{const cx=X(lo),cy=Y(la);
+    el("circle",{cx,cy,r:pos?15:11,fill:pos?c:css("--surface"),stroke:pos?c:css("--grey"),"stroke-width":2},g);
+    const t=el("text",{x:cx,y:cy+4,"text-anchor":"middle",class:"lbl"},g);t.textContent=pos?pos:"–";t.setAttribute("fill",pos?"#fff":css("--muted"));
+    el("text",{x:cx,y:cy+(pos?30:26),"text-anchor":"middle"},g).textContent=n;});}
+grid("gb",[["Wandsbek*",53.5767,10.0789,2],["Barmbek",53.585,10.04,4],["Winterhude",53.595,10.003,0],["Eimsbüttel",53.575,9.948,0],["Altona",53.5503,9.935,0],["Bramfeld",53.615,10.075,0],["Farmsen",53.606,10.12,0],["Poppenbüttel",53.66,10.085,0],["Billstedt",53.54,10.1,4]],css("--blitz"),[53.535,53.665,9.92,10.135]);
+grid("gw",[["Wolters*",52.3935,9.778,1],["Mitte",52.3745,9.7386,0],["Linden",52.365,9.713,0],["Südstadt",52.357,9.756,0],["Misburg",52.392,9.85,0],["Langenhagen",52.447,9.738,0],["Laatzen",52.315,9.797,0],["Garbsen",52.418,9.598,0],["Lehrte",52.373,9.977,0]],css("--wol"),[52.305,52.455,9.58,9.99]);
+
+/* 05 stacks */
+const cats=[["Leistungen / Kern","--grey"],["Stadt- / Stadtteilseiten","--warn"],["Ratgeber","--blitz"],["Projekte mit Fotos","--wol"]];
+const st=(id,v)=>{document.getElementById(id).innerHTML=v.map((n,i)=>n?`<div style="flex:${n};background:var(${cats[i][1]})">${n}</div>`:"").join("")};
+st("sb",[25,9,11,16]);st("sw",[14,65,0,0]);
+document.getElementById("sl").innerHTML=cats.map(c=>`<span><i style="background:var(${c[1]})"></i>${c[0]}</span>`).join("");
+})();
+</script>

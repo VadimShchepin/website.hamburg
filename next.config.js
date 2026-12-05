@@ -17,6 +17,14 @@ const nextConfig = {
                 ],
             },
             {
+                // Connector previews: private, never indexed
+                source: '/vorschau',
+                headers: [
+                    { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+                    { key: 'Cache-Control', value: 'private, no-store' },
+                ],
+            },
+            {
                 source: '/(.*)',
                 headers: [
                     { key: 'X-Content-Type-Options', value: 'nosniff' },

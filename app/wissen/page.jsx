@@ -4,6 +4,7 @@ import Breadcrumbs from '../../src/components/Breadcrumbs';
 import ServiceCta from '../../src/components/ServiceCta';
 import JumpNav from '../../src/components/JumpNav';
 import { BUSINESS } from '../../src/lib/schema';
+import { publishedItems, cardOf } from '../../src/lib/publish/pages';
 
 export const metadata = {
     title: 'Ratgeber Webdesign, SEO & Google Ads | webseite.hamburg',
@@ -267,7 +268,15 @@ const groups = [
     { id: 'sichtbarkeit', title: 'Sichtbarkeit', slugs: ['lokales-seo-hamburg-guide', 'google-business-profile-optimieren', 'google-bewertungen', 'website-nicht-bei-google-gefunden', 'ai-seo-was-unternehmen-jetzt-wissen-muessen', 'google-ads-fehler-lokale-unternehmen', 'website-conversion-optimierung'] },
 ];
 
-export default function WissenPage() {
+// Articles published through the MCP connector are added as a last group; the list refreshes on publish.
+export const revalidate = 300;
+
+export default async function WissenPage() {
+    const managed = await publishedItems('article');
+    const managedCards = managed.map((p) => cardOf(p));
+    const allArticles = [...articles, ...managedCards];
+    const allGroups = managed.length ? [...groups, { id: 'neu', title: 'Neu', slugs: managed.map((p) => p.slug) }] : groups;
+
     const collectionJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -307,22 +316,24 @@ export default function WissenPage() {
                 </div>
             </section>
 
-            <JumpNav label="Themen" items={groups.map((group, g) => ({ id: group.id, label: group.title, num: String(g + 1).padStart(2, '0') }))} />
+            <JumpNav label="Themen" items={allGroups.map((group, g) => ({ id: group.id, label: group.title, num: String(g + 1).padStart(2, '0') }))} />
 
             <section className="wissen-grid-section section light-bg">
                 <div className="container">
-                    {groups.map((group, g) => (
+                    {allGroups.map((group, g) => (
                         <div key={group.title} id={group.id} className="wissen-group">
                             <h2 className="wissen-group-title animate-up">{group.title}</h2>
                             <div className="wissen-grid">
-                                {group.slugs.map((slug) => articles.find((a) => a.slug === slug)).map((article, i) => (
+                                {group.slugs.map((slug) => allArticles.find((a) => a.slug === slug)).map((article, i) => (
                                     <Link key={article.slug} href={`/wissen/${article.slug}`} className={`wissen-card animate-up delay-${(i % 3) + 1}`}>
-                                        <div className="wissen-card-media">
-                                            <img src={article.image} alt={article.alt} width="760" height="494" loading={g === 0 && i < 3 ? 'eager' : 'lazy'} decoding="async" />
-                                        </div>
+                                        {article.image && (
+                                            <div className="wissen-card-media">
+                                                <img src={article.image} alt={article.alt} width="760" height="494" loading={g === 0 && i < 3 ? 'eager' : 'lazy'} decoding="async" />
+                                            </div>
+                                        )}
                                         <div className="wissen-card-meta">
                                             <span className="wissen-card-category">{article.category}</span>
-                                            <span className="wissen-card-time">{article.readTime}</span>
+                                            {article.readTime && <span className="wissen-card-time">{article.readTime}</span>}
                                         </div>
                                         <h3 className="wissen-card-title">
                                             <span>{article.title}</span>

@@ -1,7 +1,13 @@
+import { publishedItems, urlOf } from '../src/lib/publish/pages';
+
 const SITE_URL = 'https://webseite.hamburg';
 
-export default function sitemap() {
-    return [
+// Pages published through the MCP connector are merged in; refreshed on every publish.
+export const revalidate = 300;
+
+export default async function sitemap() {
+    const managed = (await publishedItems()).filter((p) => !p.noindex);
+    const pages = [
         {
             url: SITE_URL,
             lastModified: new Date(),
@@ -368,4 +374,13 @@ export default function sitemap() {
         },
         // impressum + datenschutz intentionally excluded — noindex pages waste crawl budget
     ];
+    for (const p of managed) {
+        pages.push({
+            url: `${SITE_URL}${urlOf(p)}`,
+            lastModified: new Date(p.publishedAt || p.updatedAt),
+            changeFrequency: 'monthly',
+            priority: p.type === 'article' ? 0.6 : 0.7,
+        });
+    }
+    return pages;
 }

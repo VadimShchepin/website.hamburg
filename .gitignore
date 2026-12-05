@@ -6,3 +6,6 @@ dist/
 .env.local
 .vercel
 redesign-sources/
+.publish-data/
+next-env.d.ts
+*.tsbuildinfo

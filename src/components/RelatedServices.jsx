@@ -9,6 +9,7 @@ const allServices = [
     { slug: 'ai-seo', title: 'AI SEO', desc: 'Sichtbar in ChatGPT & Perplexity', price: 'Sprint ab 1.500' },
     { slug: 'google-ads', title: 'Google & Local Ads', desc: 'Sofort Anfragen über bezahlte Suche', price: 'Ab 500/Mt.' },
     { slug: 'chatgpt-ads', title: 'ChatGPT Ads', desc: 'Werbung in ChatGPT, neu in Deutschland', price: 'Ab 1.000/Mt.' },
+    { slug: 'website-per-chat', href: '/website-per-chat-verwalten', title: 'Website per ChatGPT verwalten', desc: 'Änderungen im Chat, mit Vorschau und Freigabe', price: 'Ab 990' },
     { slug: 'website-audit', title: 'Website-Audit', desc: 'Kostenlose Analyse Ihrer Website', price: 'Kostenlos' },
 ];
 
@@ -23,7 +24,7 @@ export default function RelatedServices({ exclude }) {
                 </div>
                 <div className="related-grid">
                     {related.map((s, i) => (
-                        <Link key={s.slug} href={`/leistungen/${s.slug}`} className={`related-card animate-up delay-${(i % 3) + 1}`}>
+                        <Link key={s.slug} href={s.href || `/leistungen/${s.slug}`} className={`related-card animate-up delay-${(i % 3) + 1}`}>
                             <h3>{s.title}</h3>
                             <p>{s.desc}</p>
                             <span className="related-price">{s.price}</span>

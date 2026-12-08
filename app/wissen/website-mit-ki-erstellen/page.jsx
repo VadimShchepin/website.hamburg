@@ -143,6 +143,10 @@ export default function WebsiteMitKiErstellenPage() {
                     {' '}<Link href="/wissen/website-baukasten-oder-eigene-website">Website-Baukasten oder eigene Website</Link>.
                     Hier geht es um das, was die KI-Funktionen tatsächlich leisten.
                 </p>
+                <p>
+                    Wer eine bestehende Website nicht neu bauen, sondern nur per Chat pflegen will, findet den Ansatz unter
+                    {' '}<Link href="/website-per-chat-verwalten">Website per ChatGPT verwalten</Link>.
+                </p>
 
                 <h2>Fünf KI-Baukästen im Vergleich</h2>
                 <p>

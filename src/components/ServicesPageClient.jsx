@@ -32,6 +32,7 @@ const overview = [
     { id: 'ai-seo', title: 'AI SEO', price: 'ab 1.500 €', note: 'Sprint, Kurzanalyse 0 €' },
     { id: 'ads', title: 'Google Ads', price: 'ab 700 €', note: 'Setup, Betreuung ab 500 €/Mt.' },
     { id: 'chatgpt-ads', title: 'ChatGPT Ads', price: 'ab 1.400 €', note: 'Setup, Betreuung ab 1.000 €/Mt.' },
+    { id: 'website-per-chat', href: '/website-per-chat-verwalten', title: 'Website per Chat', price: 'ab 990 €', note: 'Anbindung, einmalig' },
     { id: 'audit', title: 'Website-Audit', price: 'Kostenlos', note: 'ehrlich und konkret' },
 ];
 
@@ -423,7 +424,7 @@ function ServiceNav() {
         <nav className="lx-subnav" aria-label="Leistungen">
             <div className="vx-wrap">
                 {overview.map((o) => (
-                    <a key={o.id} href={`#${o.id}`} className={active === o.id ? 'is-active' : ''}>{o.title}</a>
+                    <a key={o.id} href={o.href || `#${o.id}`} className={active === o.id ? 'is-active' : ''}>{o.title}</a>
                 ))}
             </div>
         </nav>
@@ -454,7 +455,7 @@ export default function ServicesPageClient() {
 
                     <nav className="lx-overview" aria-label="Preise auf einen Blick">
                         {overview.map((o) => (
-                            <a key={o.id} href={`#${o.id}`} className="lx-overview-cell">
+                            <a key={o.id} href={o.href || `#${o.id}`} className="lx-overview-cell">
                                 <span className="lx-overview-title">{o.title}</span>
                                 <strong>{o.price}</strong>
                                 <span className="lx-overview-note">{o.note}</span>

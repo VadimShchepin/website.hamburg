@@ -52,6 +52,7 @@ export default function ChatCmsPage() {
                     <div className="cc-hero-head">
                         <h1>ChatGPT statt CMS.</h1>
                         <p className="cc-lead">Ihr KI-Assistent (ChatGPT oder Claude) wird mit Ihrer Website und Ihren Geschäftstools verbunden. Sie geben Aufgaben im Chat ein. Änderungen erscheinen zuerst als Vorschau und werden erst nach Ihrer Freigabe veröffentlicht.</p>
+                        <p className="cc-fine"><Link href="/website-per-chat-verwalten">Nur die Anbindung einer bestehenden Website? Zur Kurzfassung</Link></p>
                         <div className="cc-hero-cta">
                             <Link href="#check" className="vx-btn vx-btn-dark" data-umami-event="ki-cms-hero-cta">Meine Website prüfen lassen <ArrowIcon /></Link>
                             <span>Kostenlos und unverbindlich</span>

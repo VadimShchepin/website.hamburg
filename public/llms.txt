@@ -64,6 +64,13 @@ Arbeitsweise: Kunden arbeiten direkt mit Vadim Shchepin, es gibt keine Account-M
 - Abrechnung bei OpenAI: CPM oder CPC, empfohlenes Start-Höchstgebot 3 bis 5 US-Dollar pro Klick, relevanzgewichtete Zweitpreisauktion
 - URL: https://webseite.hamburg/leistungen/chatgpt-ads
 
+### Website per ChatGPT oder Claude verwalten
+- Anbindung einer bestehenden Website an ChatGPT oder Claude: ab 990 EUR einmalig; neue Website mit eingebauter Chat-Verwaltung ab 5.000 EUR
+- Aufgaben im Chat beschreiben, Vorschau prüfen, nach Freigabe veröffentlichen; frühere Fassungen bleiben erhalten
+- Systeme: WordPress, WooCommerce, Shopify, Shopware, Next.js, eigene Websites über deren Schnittstelle
+- Kostenloser Sofort-Check mit Systemerkennung
+- URL: https://webseite.hamburg/website-per-chat-verwalten
+
 ### Website-Audit
 - Kostenlos
 - Performance, SEO, Conversion-Analyse, Wettbewerber-Vergleich

@@ -52,6 +52,19 @@ export default function Services() {
             ),
         },
         {
+            slug: 'website-per-chat',
+            href: '/website-per-chat-verwalten',
+            title: 'Website per ChatGPT verwalten',
+            desc: 'Ihr Assistent ist direkt mit Ihrer Website verbunden. Sie schreiben, was sich ändern soll, prüfen die Vorschau und geben frei.',
+            points: ['WordPress, Shopify, Shopware, Next.js', 'Vorschau vor jeder Änderung', 'Freigabe und Wiederherstellung', 'Mit ChatGPT und Claude'],
+            price: 'Ab 990 €',
+            icon: (
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>
+                </svg>
+            ),
+        },
+        {
             slug: 'website-audit',
             title: 'Website-Audit',
             desc: 'Kostenlose Analyse Ihrer aktuellen Website: Geschwindigkeit, SEO, Struktur und Conversion-Potenzial.',
@@ -75,7 +88,7 @@ export default function Services() {
                 </div>
                 <div className="services-grid">
                     {services.map((s, i) => (
-                        <Link key={i} href={`/leistungen/${s.slug}`} className={`service-card market-frame animate-up delay-${(i % 3) + 1}`}>
+                        <Link key={i} href={s.href || `/leistungen/${s.slug}`} className={`service-card market-frame animate-up delay-${(i % 3) + 1}`}>
                             <div className="service-icon">{s.icon}</div>
                             <h3>{s.title}</h3>
                             <p>{s.desc}</p>

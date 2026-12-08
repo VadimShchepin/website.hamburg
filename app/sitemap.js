@@ -46,6 +46,12 @@ export default async function sitemap() {
             priority: 0.8,
         },
         {
+            url: `${SITE_URL}/website-per-chat-verwalten`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
             url: `${SITE_URL}/chatgpt-statt-cms`,
             lastModified: new Date(),
             changeFrequency: 'monthly',

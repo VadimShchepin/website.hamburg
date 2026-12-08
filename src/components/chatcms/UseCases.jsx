@@ -153,7 +153,7 @@ function PaneAds({ stage }) {
 
 /* ---------- scripts ---------- */
 
-const CASES = [
+export const CASES = [
     {
         key: 'seite', tab: 'Seite erstellen', icon: '/logo_blue_transparent.webp', title: 'Büroreinigung', Pane: PaneSeite,
         script: [

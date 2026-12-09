@@ -18,9 +18,10 @@ const PRICES = [
 ];
 
 function Site({ stage }) {
+    // The practice site exists and is live from the start; the chat adds a page.
     const dark = stage >= 4;
-    const prices = stage >= 4;
-    const built = stage >= 2;
+    const prices = stage >= 2;
+    const built = true;
     return (
         <div className={`sb-site${dark ? ' is-dark' : ''}`}>
             <div className="sb-nav">
@@ -28,9 +29,7 @@ function Site({ stage }) {
                 <span className="sb-links"><span>Leistungen</span><span>Team</span>{prices && <span className="cc-in">Preise</span>}<span>Kontakt</span></span>
                 <b>Termin buchen</b>
             </div>
-            {stage < 1 ? (
-                <div className="cc-skel"><i style={{ width: '60%' }} /><i style={{ width: '90%' }} /><i style={{ width: '50%' }} /></div>
-            ) : prices ? (
+            {prices ? (
                 <div className="sb-page cc-in" key="preise">
                     <h3>Preise</h3>
                     <p>Transparent, vor jeder Behandlung besprochen.</p>
@@ -68,19 +67,19 @@ export default function SiteBuilder() {
     const bot = LLM[llm].label;
 
     const script = useMemo(() => [
-        { u: 'Baue mir eine Website für meine Zahnarztpraxis in Hamburg-Eppendorf. Ruhig, hell, mit Terminbuchung.' },
-        { tool: 'webseite.hamburg verwendet', a: (<><p>Die Website ist angelegt: Startseite mit Leistungen, Kontaktzeile und Terminbuchung. Die Vorschau ist bereit.</p><PreviewCard name="Praxis Lindner" rev="Revision 1 · Entwurf" label="Vorschau öffnen" /></>), wait: 1400 },
-        { u: 'Füge eine Seite Preise hinzu und mach das Grün etwas dunkler.' },
-        { tool: 'webseite.hamburg verwendet', a: (<p><strong>Erledigt.</strong> Die Seite Preise ist angelegt, die Farbe ist angepasst. Soll ich die Website veröffentlichen?</p>), wait: 1200 },
+        { u: 'Lege auf meiner Praxis-Website eine neue Seite Preise an: Zahnreinigung ab 89 €, Prophylaxe-Paket 149 €, Bleaching 290 €.' },
+        { tool: 'webseite.hamburg verwendet', a: (<><p>Die Seite Preise ist als Entwurf angelegt und im Menü verlinkt. Ihre Website bleibt unverändert, bis Sie freigeben.</p><PreviewCard name="Praxis Lindner" rev="Revision 1 · Entwurf" label="Vorschau öffnen" /></>), wait: 1400 },
+        { u: 'Mach das Grün etwas dunkler.' },
+        { tool: 'webseite.hamburg verwendet', a: (<p><strong>Erledigt.</strong> Die Farbe ist angepasst. Soll ich die Änderungen veröffentlichen?</p>), wait: 1200 },
         { u: 'Ja, veröffentlichen.' },
-        { perm: { q: `${bot} die Verwendung von webseite.hamburg erlauben?`, text: 'Die Website mit zwei Seiten wird veröffentlicht.' } },
-        { a: <Success title="Website ist live" link="praxis-lindner.de" items={['Startseite und Preise sind online.', 'Frühere Fassungen bleiben erhalten.']} />, wait: 600 },
+        { perm: { q: `${bot} die Verwendung von webseite.hamburg erlauben?`, text: 'Die neue Seite Preise und die dunklere Farbe werden veröffentlicht.' } },
+        { a: <Success title="Änderungen sind live" link="praxis-lindner.de/preise" items={['Die Seite Preise ist online und im Menü verlinkt.', 'Frühere Fassungen bleiben erhalten.']} />, wait: 600 },
     ], [bot]);
 
-    const live = stage >= 6;
+    const live = stage >= 6 || stage < 2;
 
     return (
-        <div className="cc-demo" ref={ref} role="img" aria-label="Animierte Beispielsitzung: Eine komplette Website mit zwei Seiten wird im Chat erstellt, angepasst und veröffentlicht.">
+        <div className="cc-demo" ref={ref} role="img" aria-label="Animierte Beispielsitzung: Auf einer bestehenden Praxis-Website wird im Chat eine neue Seite angelegt, angepasst und veröffentlicht.">
             <div className="cc-demo-bar">
                 <div className="cc-seg" role="tablist" aria-label="KI-Assistent">
                     {['chatgpt', 'claude'].map((k) => {
@@ -99,8 +98,8 @@ export default function SiteBuilder() {
                 <div className="cc-browser" aria-hidden="true">
                     <div className="cc-browser-bar">
                         <span className="cc-lights"><i /><i /><i /></span>
-                        <span className="cc-url">{stage >= 4 ? 'praxis-lindner.de/preise' : 'praxis-lindner.de'}</span>
-                        <span className={`cc-state${live ? ' is-live' : ''}`}>{live ? 'Live' : stage >= 2 ? `Entwurf · Revision ${stage >= 4 ? 2 : 1}` : 'Leer'}</span>
+                        <span className="cc-url">{stage >= 2 ? 'praxis-lindner.de/preise' : 'praxis-lindner.de'}</span>
+                        <span className={`cc-state${live ? ' is-live' : ''}`}>{live || stage < 2 ? 'Live' : `Entwurf · Revision ${stage >= 4 ? 2 : 1}`}</span>
                     </div>
                     <Site stage={stage} />
                 </div>

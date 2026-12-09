@@ -8,6 +8,7 @@ import SiteBuilder from '../src/components/chatcms/SiteBuilder';
 import ShaderBackdrop from '../src/components/shaders/ShaderBackdrop';
 import { ArrowIcon } from '../src/components/chatcms/Icons';
 import { Clip, Gallery } from '../src/components/chatcms/HomeWork';
+import { pick } from '../src/data/work';
 
 const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
 
@@ -20,19 +21,9 @@ const reviews = [
     { name: 'steiko', text: 'Schnelle Umsetzung und kompetente, kundenorientierte Beratung! Kann ich nur empfehlen!' },
 ];
 
-// Selected work for the horizontal gallery. Hejzel sits in the hero.
-// Numbers live in the case studies, not here.
-const work = [
-    { key: 'blitz', client: 'Blitz Hamburg', what: 'Entrümpelung und Haushaltsauflösung in Hamburg', image: '/referenzen/home/blitz.webp', href: '/referenzen/blitz-hamburg', cta: 'Case Study lesen' },
-    { key: 'lina', client: 'Lina Wissen', what: 'Hochzeitsfotografin in der Pfalz', clip: '/referenzen/home/clips/lina', href: 'https://www.linawissen.com/', cta: 'Website ansehen' },
-    { key: 'glsommer', client: 'GL Sommer', what: 'Gartenpflege und Gartenbau in Hamburg, dazu eine App für Angebote per Diktat und Einsätze im Außendienst', clip: '/referenzen/home/clips/glsommer', href: '/referenzen/gl-sommer', cta: 'Case Study lesen' },
-    { key: 'kinderalbum', client: 'KinderAlbum', what: 'DSGVO-konforme Foto-Plattform für Schulen und Kitas, als Website und iOS-App', clip: '/referenzen/home/clips/kinderalbum', href: '/referenzen/kinderalbum', cta: 'Case Study lesen' },
-    { key: 'dybeauty', client: 'DYBeauty', what: 'K-Beauty-Shop auf Shopify, Produkt- und Kategorieseiten', clip: '/referenzen/home/clips/dybeauty', href: '/referenzen/dybeauty', cta: 'Case Study lesen' },
-    { key: 'aiseo', client: 'aiseo.hamburg', what: 'Eigenprojekt: Beratung für Sichtbarkeit in ChatGPT, Perplexity und Gemini', clip: '/referenzen/home/clips/aiseo', href: 'https://aiseo.hamburg/', cta: 'Website ansehen' },
-    { key: 'arina', client: 'Arina Hertle', what: 'Gründungsberatung auf Deutsch, Englisch und Russisch', clip: '/referenzen/home/clips/arina', href: 'https://www.arina-hertle.de/', cta: 'Website ansehen' },
-    { key: 'vitrine', client: 'Vitrine der Nacht', what: 'Designstudie für DYBeauty: zehn Produkte in beleuchteten Nischen', clip: '/referenzen/home/clips/vitrine', href: 'https://dybeauty-vitrine.vercel.app/', cta: 'Interaktive Demo ansehen' },
-    { key: 'fleetwind', client: 'Backstube Fleetwind', what: 'Designstudie für eine Bäckerei: Sorte wählen, Preis sehen, vorbestellen', clip: '/referenzen/home/clips/fleetwind', href: 'https://backstube-fleetwind.vercel.app', cta: 'Interaktive Demo ansehen' },
-];
+// Selected work for the horizontal gallery (data in src/data/work.js, shared with /referenzen).
+// Hejzel sits in the hero. Numbers live in the case studies, not here.
+const work = pick(['blitz', 'lina', 'glsommer', 'kinderalbum', 'dybeauty', 'aiseo', 'arina', 'vitrine', 'fleetwind']);
 
 const I = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const icons = {

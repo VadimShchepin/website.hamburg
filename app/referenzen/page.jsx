@@ -1,138 +1,93 @@
+import '../../src/styles/chatcms.css';
 import Link from 'next/link';
+import Image from 'next/image';
+import { Geist } from 'next/font/google';
 import AutoLinks from '../../src/components/AutoLinks';
-import Breadcrumbs from '../../src/components/Breadcrumbs';
-import ServiceCta from '../../src/components/ServiceCta';
+import ShaderBackdrop from '../../src/components/shaders/ShaderBackdrop';
+import { ArrowIcon } from '../../src/components/chatcms/Icons';
+import { Clip } from '../../src/components/chatcms/HomeWork';
+import { pick } from '../../src/data/work';
 import { BUSINESS } from '../../src/lib/schema';
+
+const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
+
+const DESCRIPTION = 'Websites, Shops und Apps für Unternehmen in Hamburg, mit echten Vorschauen. Blitz Hamburg von 24 auf 374 Google-Klicks im Monat, KinderAlbum von 23 auf 792.';
 
 export const metadata = {
     title: 'Referenzen: Webdesign, SEO & Google Ads aus Hamburg',
-    description: 'Zehn echte Projekte mit Zahlen: Blitz Hamburg von 24 auf 374 Google-Klicks im Monat, KinderAlbum von 23 auf 792, DYBeauty mit 2,4-mal mehr Impressionen.',
-    alternates: {
-        canonical: 'https://webseite.hamburg/referenzen',
-    },
+    description: DESCRIPTION,
+    alternates: { canonical: 'https://webseite.hamburg/referenzen' },
     openGraph: {
         siteName: 'webseite.hamburg',
         locale: 'de_DE',
         title: 'Referenzen: Webdesign, SEO & Google Ads aus Hamburg',
-        description: 'Zehn echte Projekte mit Zahlen: Blitz Hamburg von 24 auf 374 Google-Klicks im Monat, KinderAlbum von 23 auf 792, DYBeauty mit 2,4-mal mehr Impressionen.',
+        description: DESCRIPTION,
         url: 'https://webseite.hamburg/referenzen',
         type: 'website',
     },
 };
 
-const caseStudies = [
+const groups = [
     {
-        slug: 'blitz-hamburg',
-        image: '/referenzen/cards/blitz-hamburg.webp',
-        alt: 'Illustration: Browserfenster mit Kostenschätzer, Blitzsymbol und steigender Kurve',
-        category: 'WEBDESIGN + GOOGLE ADS + SEO',
-        title: 'Von 24 auf 374 Google-Klicks im Monat',
-        client: 'Blitz Hamburg',
-        excerpt: 'Entrümpelung und Sanierung in Hamburg. Neue Website, Google Ads und Ratgeber zu Sperrmüll und Entrümpelungskosten. Nach dem Relaunch im Mai 2026 stiegen die organischen Klicks von 24 (April) auf 374 (September 2026).',
-        metric: '24 auf 374 Google-Klicks / Monat',
+        id: 'case-studies',
+        title: 'Case Studies mit Zahlen',
+        text: 'Website, Suchmaschine und Anzeigen über mehrere Monate betreut. Die Zahlen stammen aus Google Search Console und Google Ads, die Herleitung steht in der jeweiligen Case Study.',
+        items: pick(['blitz', 'kinderalbum', 'glsommer', 'dybeauty']),
     },
     {
-        slug: 'kinderalbum',
-        image: '/referenzen/cards/kinderalbum.webp',
-        alt: 'Illustration: gestapelte Fotorahmen hinter einem Schutzschild mit Vorhängeschloss und KI-Funke',
-        category: 'SAAS-PRODUKT + SEO',
-        title: 'DSGVO-Schulfotos: 23 auf 792 Google-Klicks',
-        client: 'KinderAlbum',
-        excerpt: 'DSGVO-konforme Foto-Plattform für Schulen, Kitas und Fotografen, mit Ratgebern zu den Fragen, die Eltern googeln. Organische Klicks 23 (Februar) auf 792 (September 2026), 14 Konten mit neuen Alben im September.',
-        metric: '23 auf 792 Google-Klicks / Monat',
+        id: 'websites',
+        title: 'Websites',
+        text: 'Websites für Kanzleien, Dienstleister und Selbstständige, alle live.',
+        items: pick(['hejzel', 'arina', 'lina', 'solovei', 'gluecksmomente', 'aiseo']),
     },
     {
-        slug: 'dybeauty',
-        image: '/referenzen/cards/dybeauty.webp',
-        alt: 'Illustration: drei Kosmetikflakons auf einem Produktraster mit Einkaufstasche und steil steigender Kurve',
-        category: 'E-COMMERCE SEO',
-        title: '2,4-mal mehr Google-Impressionen',
-        client: 'DYBeauty',
-        excerpt: 'K-Beauty Shopify-Shop. Rechtstexte, 723 Produkttitel, Produktdaten und Ratgeber. Impressionen 23.353 (Februar) auf 56.651 (September 2026), Klicks ohne Markennamen 446 auf 810.',
-        metric: '23.353 auf 56.651 Impressionen / Monat',
-    },
-    {
-        slug: 'gl-sommer',
-        image: '/referenzen/cards/gl-sommer.webp',
-        alt: 'Illustration: Browserfenster mit GaLaBau-Website, Standort-Pin und steigendes Balkendiagramm',
-        category: 'WEBSITE + SEO-AUDIT + GOOGLE ADS',
-        title: 'Google Ads umgebaut, ehrlich gezählt',
-        client: 'GL Sommer GmbH',
-        excerpt: 'Garten- und Landschaftsbau in Hamburg. Website modernisiert, SEO-Audit, Google Ads von Smart auf Search umgebaut. Kosten je Kontaktaktion 27,15 EUR (Januar bis März) auf 11,06 EUR (April bis September 2026).',
-        metric: '11,06 EUR je Kontaktaktion',
-    },
-    {
-        slug: 'pest-control-saas',
-        image: '/referenzen/cards/pest-control-saas.webp',
-        alt: 'Illustration: vernetzte Sechseck-Module einer Software-Architektur mit Smartphone im Vordergrund',
-        category: 'SAAS-PRODUKTENTWICKLUNG',
-        title: 'Enterprise-Architektur für Schädlingsbekämpfung',
-        client: 'Pest Control SaaS',
-        excerpt: 'Multi-Tenant SaaS mit Hexagonaler Architektur, DDD, Offline-PWA für Techniker und EU-Biozid-Verordnung-Compliance. 6 Bounded Contexts, 27 API-Routen, 0 Architektur-Verletzungen.',
-        metric: '6 DDD-Module, 0 Architektur-Verletzungen',
-    },
-    {
-        slug: 'solovei-beauty',
-        image: '/referenzen/cards/solovei-beauty.webp',
-        alt: 'Illustration: Browserfenster mit Globus und drei Inhaltsblöcken, die per Cursor angeordnet werden',
-        category: 'WEBDESIGN + CMS',
-        title: '3 Sprachen, null Abhängigkeit vom Entwickler',
-        client: 'Solovei Beauty Coworking',
-        excerpt: 'Beauty-Coworking in Hamburg. Dreisprachige Website mit Payload CMS, CI/CD Pipeline und der Freiheit, alles selbst zu pflegen. 5.000 Impressionen in 8 Wochen.',
-        metric: '5.000 Impressionen in 8 Wochen',
-    },
-    {
-        slug: 'manetec',
-        image: '/referenzen/cards/manetec.webp',
-        alt: 'Illustration: Hotelgebäude unter der Lupe mit Prüfringen und Häkchen-Siegel',
-        category: 'WEBDESIGN + KI',
-        title: 'Schädlingsbekämpfung trifft KI-Risikoanalyse',
-        client: 'Manetec Hamburg',
-        excerpt: 'Website für professionelle Schädlingsbekämpfung in Hotels und Gastronomie, mit KI-gestützter Risikoanalyse via Gemini, HACCP-Compliance und industrieller Ästhetik.',
-        metric: 'KI-Risikoanalyse als Lead-Tool',
-    },
-    {
-        slug: 'typeexplore-ai',
-        image: '/referenzen/cards/typeexplore-ai.webp',
-        alt: 'Illustration: isometrische Tastatur mit abhebenden Tasten, KI-Funke und Konfetti',
-        category: 'KI-PRODUKT',
-        title: 'KI-Tipptrainer: Lernen beim Tippen',
-        client: 'TypeExplore AI',
-        excerpt: 'Tippen lernen mit KI-generierten Lektionen zu jedem Thema. Gemini API, sichere Backend-Proxy-Architektur, Echtzeit-WPM-Tracking. Und Konfetti.',
-        metric: 'Gemini 2.5-flash + Konfetti',
-    },
-    {
-        slug: 'mit-kinder',
-        image: '/referenzen/cards/mit-kinder.webp',
-        alt: 'Illustration: aufgefaltete Stadtkarte mit Standort-Pins und schwebender Chat-Blase',
-        category: 'KI-PLATTFORM',
-        title: 'Aktivitätsplattform für Familien mit KI-Chatbot',
-        client: 'mit-kinder.de',
-        excerpt: 'Hexagonale Architektur, Gemini-Chatbot mit Standort- und Zeitbewusstsein, interaktive Karte. Für Eltern, die samstags um 14 Uhr nicht wissen, was sie mit den Kindern machen sollen.',
-        metric: 'Hexagonal + Gemini + 75 Tests',
-    },
-    {
-        slug: 'glucksmomente-events',
-        image: '/referenzen/cards/glucksmomente-events.webp',
-        alt: 'Illustration: Eventbogen mit Ballontraube und geschwungenen Bändern',
-        category: 'WEBDESIGN',
-        title: 'Aquarell-Ästhetik für Eventplanerin',
-        client: 'Glücksmomente Events',
-        excerpt: 'Individuelle Event-Website für Josy Eberlein in Hamburg: React + GSAP Scroll-Animationen, Aquarell-Design, drei handverlesene Schriftarten. Warmherzig und professionell.',
-        metric: 'GSAP-Animationen + Aquarell-Design',
+        id: 'studien',
+        title: 'Designstudien und Eigenprojekte',
+        text: 'Entwürfe ohne Auftrag und eigene Produkte. Hier probiere ich aus, was später in Kundenprojekte einfließt.',
+        items: pick(['vitrine', 'fleetwind', 'manetec', 'mitkinder', 'typeexplore']),
     },
 ];
 
+function Tile({ p }) {
+    const ext = p.href.startsWith('http');
+    const L = ext ? 'a' : Link;
+    const lp = ext ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+    return (
+        <article className="rf-tile">
+            <L href={p.href} {...lp} className="hp-slide-media" tabIndex={-1} aria-hidden="true">
+                {p.clip
+                    ? <Clip src={`${p.clip}.mp4`} poster={`${p.clip}.webp`} w={1280} h={720} label={`${p.client}: ${p.what}`} />
+                    : <Image src={p.image} alt="" width={1280} height={720} sizes="(max-width: 900px) 92vw, 580px" />}
+            </L>
+            <div className="hp-slide-text">
+                <h3>{p.client}</h3>
+                <p>{p.what}</p>
+                {p.result && <p className="rf-result">{p.result}</p>}
+                <L href={p.href} {...lp} className="hp-more" data-umami-event="referenzen-project" data-umami-event-client={p.client}>{p.cta} <ArrowIcon size={16} /></L>
+            </div>
+        </article>
+    );
+}
+
 export default function ReferenzenPage() {
+    const all = groups.flatMap((g) => g.items);
     const collectionJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'Referenzen: Webdesign, SEO & Google Ads aus Hamburg',
-        description: 'Zehn echte Projekte mit Zahlen: Blitz Hamburg von 24 auf 374 Google-Klicks im Monat, KinderAlbum von 23 auf 792, DYBeauty mit 2,4-mal mehr Impressionen.',
+        description: DESCRIPTION,
         url: 'https://webseite.hamburg/referenzen',
         publisher: BUSINESS,
+        mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: all.map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: p.client,
+                url: p.href.startsWith('http') ? p.href : `https://webseite.hamburg${p.href}`,
+            })),
+        },
     };
-
     const breadcrumbJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -143,59 +98,54 @@ export default function ReferenzenPage() {
     };
 
     return (
-        <>
+        <main className={`cc cp vx hp rf ${sans.variable}`}>
             <AutoLinks path="/referenzen">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-            <section className="subpage-hero section is-compact">
-                <div className="container">
-                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Referenzen' }]} />
-                    <div className="subpage-hero-split">
-                        <div>
-                            <p className="section-kicker animate-up">Referenzen</p>
-                            <h1 className="subpage-title animate-up">Referenzen: echte Projekte, echte Ergebnisse.</h1>
-                            <p className="subpage-intro animate-up">
-                                Keine Stockfotos, keine erfundenen Zahlen. Hier sehen Sie, was ich für Unternehmen in Hamburg konkret erreicht habe, mit messbaren Ergebnissen und echten Daten.
-                            </p>
+                <section className="rf-hero">
+                    <div className="container">
+                        <h1>Referenzen: Websites und Projekte aus Hamburg</h1>
+                        <p className="cc-lead">Jede Vorschau zeigt die echte Website oder App. Bei den Case Studies stehen die Ergebnisse aus Google Search Console und Google Ads dabei.</p>
+                        <div className="cc-hero-cta">
+                            <Link href="/kontakt" className="vx-btn vx-btn-dark" data-umami-event="cta-click" data-umami-event-location="referenzen-hero">Projekt anfragen <ArrowIcon /></Link>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section className="wissen-grid-section section light-bg is-cases">
-                <div className="container">
-                    <div className="wissen-grid">
-                        {caseStudies.map((study, i) => (
-                            <Link key={study.slug} href={`/referenzen/${study.slug}`} className={`wissen-card animate-up delay-${(i % 3) + 1}`}>
-                                <div className="wissen-card-media">
-                                    <img src={study.image} alt={study.alt} width="760" height="494" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-                                </div>
-                                <div className="wissen-card-meta">
-                                    <span className="wissen-card-category">{study.category}</span>
-                                </div>
-                                <p className="wissen-card-metric">{study.metric}</p>
-                                <h2 className="wissen-card-title">
-                                    <span>{study.client}</span>
-                                </h2>
-                                <p className="wissen-card-excerpt">{study.excerpt}</p>
-                                <span className="wissen-card-link">
-                                    Case Study lesen
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                                </span>
-                            </Link>
-                        ))}
+                {groups.map((g) => (
+                    <section key={g.id} id={g.id} className="cc-sec">
+                        <div className="container">
+                            <div className="cc-head">
+                                <h2>{g.title}</h2>
+                                <p>{g.text}</p>
+                            </div>
+                            <div className="rf-grid">
+                                {g.items.map((p) => <Tile key={p.key} p={p} />)}
+                            </div>
+                            {g.id === 'studien' && (
+                                <p className="rf-more">
+                                    Ohne Vorschau: <Link href="/referenzen/pest-control-saas" className="cc-link" data-umami-event="referenzen-project" data-umami-event-client="Pest Control SaaS">Pest Control SaaS</Link>, eine Software für Schädlingsbekämpfer mit Offline-App für Techniker. Sie läuft nicht öffentlich, die Case Study beschreibt den Aufbau.
+                                </p>
+                            )}
+                        </div>
+                    </section>
+                ))}
+
+                <section className="vx-cta-section hp-cta">
+                    <div className="container">
+                        <div id="cta" className="vx-cta shader-host">
+                            <ShaderBackdrop scene="cta" />
+                            <h2>Kostenloses Erstgespräch</h2>
+                            <p>Sie beschreiben Ihr Projekt, ich antworte innerhalb von 24 Stunden mit einer Einschätzung und einem Festpreis.</p>
+                            <div className="vx-actions">
+                                <Link href="/kontakt" className="vx-btn vx-btn-light" data-umami-event="cta-click" data-umami-event-location="referenzen-cta">Projekt anfragen</Link>
+                                <a href="https://wa.me/4917632194754" target="_blank" rel="noopener noreferrer" className="vx-btn vx-btn-ghost" data-umami-event="whatsapp-click" data-umami-event-location="referenzen-cta">WhatsApp</a>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </section>
-
-            <ServiceCta
-                title="Kostenloses Erstgespräch."
-                text="Lassen Sie uns über Ihr Projekt sprechen. Ich analysiere Ihre Situation und zeige Ihnen, was konkret möglich ist. Kostenlos und unverbindlich."
-                primaryLabel="Jetzt Gespräch vereinbaren"
-                location="referenzen-cta"
-            />
+                </section>
             </AutoLinks>
-        </>
+        </main>
     );
 }

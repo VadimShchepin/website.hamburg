@@ -24,13 +24,14 @@ const reviews = [
 // Numbers live in the case studies, not here.
 const work = [
     { key: 'blitz', client: 'Blitz Hamburg', what: 'Entrümpelung und Haushaltsauflösung in Hamburg', image: '/referenzen/home/blitz.webp', href: '/referenzen/blitz-hamburg', cta: 'Case Study lesen' },
-    { key: 'glsommer', client: 'GL Sommer', what: 'Gartenpflege und Gartenbau in Hamburg', image: '/referenzen/home/glsommer.webp', href: '/referenzen/gl-sommer', cta: 'Case Study lesen' },
-    { key: 'kinderalbum', client: 'KinderAlbum', what: 'DSGVO-konforme Foto-Plattform für Schulen und Kitas', clip: '/referenzen/home/clips/kinderalbum', href: '/referenzen/kinderalbum', cta: 'Case Study lesen' },
-    { key: 'dybeauty', client: 'DYBeauty', what: 'K-Beauty-Shop auf Shopify', image: '/referenzen/home/dybeauty.webp', href: '/referenzen/dybeauty', cta: 'Case Study lesen' },
+    { key: 'lina', client: 'Lina Wissen', what: 'Hochzeitsfotografin in der Pfalz', clip: '/referenzen/home/clips/lina', href: 'https://www.linawissen.com/', cta: 'Website ansehen' },
+    { key: 'glsommer', client: 'GL Sommer', what: 'Gartenpflege und Gartenbau in Hamburg, dazu eine App für Angebote per Diktat und Einsätze im Außendienst', clip: '/referenzen/home/clips/glsommer', href: '/referenzen/gl-sommer', cta: 'Case Study lesen' },
+    { key: 'kinderalbum', client: 'KinderAlbum', what: 'DSGVO-konforme Foto-Plattform für Schulen und Kitas, als Website und iOS-App', clip: '/referenzen/home/clips/kinderalbum', href: '/referenzen/kinderalbum', cta: 'Case Study lesen' },
+    { key: 'dybeauty', client: 'DYBeauty', what: 'K-Beauty-Shop auf Shopify, Produkt- und Kategorieseiten', clip: '/referenzen/home/clips/dybeauty', href: '/referenzen/dybeauty', cta: 'Case Study lesen' },
+    { key: 'aiseo', client: 'aiseo.hamburg', what: 'Eigenprojekt: Beratung für Sichtbarkeit in ChatGPT, Perplexity und Gemini', clip: '/referenzen/home/clips/aiseo', href: 'https://aiseo.hamburg/', cta: 'Website ansehen' },
     { key: 'arina', client: 'Arina Hertle', what: 'Gründungsberatung auf Deutsch, Englisch und Russisch', clip: '/referenzen/home/clips/arina', href: 'https://www.arina-hertle.de/', cta: 'Website ansehen' },
     { key: 'vitrine', client: 'Vitrine der Nacht', what: 'Designstudie für DYBeauty: zehn Produkte in beleuchteten Nischen', clip: '/referenzen/home/clips/vitrine', href: 'https://dybeauty-vitrine.vercel.app/', cta: 'Interaktive Demo ansehen' },
     { key: 'fleetwind', client: 'Backstube Fleetwind', what: 'Designstudie für eine Bäckerei: Sorte wählen, Preis sehen, vorbestellen', clip: '/referenzen/home/clips/fleetwind', href: 'https://backstube-fleetwind.vercel.app', cta: 'Interaktive Demo ansehen' },
-    { key: 'lina', client: 'Lina Wissen', what: 'Hochzeitsfotografin in der Pfalz', clip: '/referenzen/home/clips/lina', href: 'https://www.linawissen.com/', cta: 'Website ansehen' },
 ];
 
 const I = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -130,7 +131,7 @@ export default function HomePage() {
                             </div>
                         </div>
                         <figure className="hp-hero-media">
-                            <Clip src="/referenzen/home/clips/hejzel.mp4" poster="/referenzen/home/clips/hejzel.webp" w={1280} h={654} label="Website von Steuerberater Marek Hejzel in Hamburg: Startseite auf Deutsch, Polnisch und Englisch" eager />
+                            <Clip src="/referenzen/home/clips/hejzel.mp4" poster="/referenzen/home/clips/hejzel.webp" w={1280} h={720} label="Website von Steuerberater Marek Hejzel in Hamburg, einmal von oben nach unten gescrollt" eager />
                             <figcaption><a href="https://stb-hejzel.de/" target="_blank" rel="noopener noreferrer" data-umami-event="home-hero-work">Steuerberater Marek Hejzel · Website auf Deutsch, Polnisch und Englisch</a></figcaption>
                         </figure>
                     </div>

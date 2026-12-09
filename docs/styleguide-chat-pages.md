@@ -108,11 +108,41 @@ Maximum five. Each answer starts with the answer, then the condition. No questio
 10. Log to Werkbank.
 
 ### Start page (as built, 12.2026)
-- White hero, no grain: h1 in Geist 600 on two or three lines, one customer-facing sentence (not "Ich baue ..."), Projekt anfragen plus the Google rating. Right half, bleeding to the viewport edge: a muted clip of a real business client (Steuerberater Hejzel: DE, PL, EN pages crossfaded) that plays once and rests on its last frame, with a one-line caption. Business clients in the hero, not private-customer niches like wedding photography. No browser frame, no numbers in the hero.
-- "Ausgewählte Arbeiten" directly after the hero: a horizontal gallery, one project in view and the next peeking. Image, title, one line, one link. A clip plays once when its slide is 60% visible; reduced motion shows the still. Designstudien sit in the same gallery, marked in their line and with "Interaktive Demo ansehen". No separate "Konzepte" block.
-- Numbers belong in the case studies, not on the start page.
-- Then services as tiles (icon, one-line benefit, starting price), reviews, the chat demo on grain, the founder block, FAQ, navy CTA.
-- Clips: record with `tools/sitepreview` (`--intro 7 -m 9 -d desktop`), trim to 3 to 4 s with ffmpeg, H.264 crf 26 to 27 without audio, poster = last frame as WebP, into `public/referenzen/home/clips/`. Components in `src/components/chatcms/HomeWork.jsx` (`Clip`, `Gallery`).
+
+**Section order.** Hero, Ausgewählte Arbeiten, Leistungen und Preise, Bewertungen, Website per ChatGPT verwalten (chat demo on grain), Direkt mit dem Entwickler, FAQ, navy CTA "Kostenloses Erstgespräch" (Projekt anfragen primary, WhatsApp secondary). Work comes before prices: visitors judge the work first.
+
+**Hero.**
+- White, no grain, no gradient. h1 in Geist 600, two or three lines on desktop (`clamp(2.5rem, 3.5vw, 3.2rem)`), the keyword first ("Webdesign in Hamburg, ...").
+- Lead text speaks about the customer's result, not about me: "Webseiten, die erste Positionen bei Google besetzen und echte Kunden bringen. Direkter Ansprechpartner, ..." Never open with "Ich baue ...".
+- One button (Projekt anfragen) plus the Google rating as a link. Nothing else competes.
+- Right half (54vw) bleeds to the viewport edge and holds one clip of a real business client. No browser frame, no numbers, a one-line caption with the client and the one thing that sets the site apart.
+- Pick for the audience: established local businesses. A Steuerberater or a trade fits; a private-customer niche (wedding photography) does not belong in the hero, it goes into the gallery.
+- If the client's own hero is weak, show the site scrolled top to bottom instead of its first screen.
+- On mobile the copy and button come first, the clip below.
+
+**Ausgewählte Arbeiten.**
+- Horizontal gallery right after the hero: one project in view, the next one peeking, snap scrolling, arrow buttons on desktop. Each slide: 16:9 media, title, one line, one link. Nothing more.
+- Order: strongest business case first, a recent project on place 2 or 3, then the rest; Designstudien and Eigenprojekte at the end. Keep it at most about ten.
+- Links: "Case Study lesen" (internal) where a case page exists, otherwise "Website ansehen" (external, new tab), for Designstudien "Interaktive Demo ansehen". Use the canonical live URL (with `www` if the site redirects there).
+- Label honestly in the line: "Designstudie für ...", "Eigenprojekt: ...". No separate "Konzepte" block.
+- Show the best part of a project, not its first screen: if the hero is weak or AI-looking (DYBeauty), use a category or product page. If there is more than a website (iOS app, office app), show it on top of the site, and name it in the line ("als Website und iOS-App").
+- Numbers stay in the case studies. The start page shows work, not reports.
+
+**Motion.**
+- Every clip is muted, plays once when 60% visible (the hero at 30%), and rests on its last frame. The poster is that last frame, so the still and the end state match. Reduced motion: the poster only, the clip never starts.
+- Only sites that move get a clip. A site that is static on load gets a WebP still (Blitz); do not fake motion with zooms or pans.
+- Length 3 to 8 s. Budget: a gallery clip under 600 KB, the hero clip under 900 KB, all start-page media together under 4 MB. Gallery clips use `preload="none"`, so they cost nothing until they play.
+
+**Clip recipes** (all 1280x720, H.264, no audio, `-crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart`; heavy scroll clips `-crf 32`):
+- Opening animation: `sitepreview <url> -d desktop --intro 7 -m 9 --no-webm -o <dir>` (the page clock freezes on load, so the animation is captured from its start), then trim the first 3 to 4 s with ffmpeg.
+- Interaction (Fleetwind): same, plus `--click '<selector>' --click-at 1.2`.
+- Scroll-through (Hejzel hero, DYBeauty category): `--intro 1 -s 450 --no-stops`, trim, speed up with `setpts=PTS/1.5` if needed, then `xfade` back to the first frame so it ends on the site's hero.
+- Product screens on top (KinderAlbum iOS, GL Sommer app): build a transparent 1280x720 PNG with PIL (rounded screens, soft shadow, phones with a dark 6 to 7 px bezel), then `overlay` it on the site clip with `fade=in:alpha=1` and a 40 px rise over 0.6 s. Use real screenshots only (App Store shots in `own/dsgvo/kinderalbum-ios/docs/screenshots/`, app shots in `clients/gl-sommer/gl-sommer-app/docs/screenshots/`).
+- Poster: `ffmpeg -sseof -0.1 -i clip.mp4 -frames:v 1` to PNG, then WebP quality 82.
+- Files go to `public/referenzen/home/clips/<key>.mp4` and `.webp`; stills to `public/referenzen/home/<key>.webp`. Components: `Clip` and `Gallery` in `src/components/chatcms/HomeWork.jsx`, data in the `work` array in `app/page.jsx`.
+
+**Check before shipping.** `npm run build`, then with Playwright on `next start`: the hero clip ends (`ended === true`), every gallery clip plays after clicking through with the arrow, no broken images, no horizontal overflow on desktop. Look at a desktop and a mobile screenshot of the first screen.
+
 - Open question: whether Fraunces and Geist replace Archivo site-wide. Decide on the start page first, then migrate section by section.
 
 ## 8. Known gaps

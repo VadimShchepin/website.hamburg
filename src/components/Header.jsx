@@ -51,7 +51,7 @@ export default function Header() {
 
                 <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`}>
                     <Link href="/leistungen" onClick={closeMenu}>Leistungen</Link>
-                    <Link href="/website-per-chat-verwalten" className="nav-feature" onClick={closeMenu} data-umami-event="nav-click" data-umami-event-location="header-chat"><span className="nav-feature-dot" aria-hidden="true" />Website per Chat</Link>
+                    <Link href="/website-per-chat-verwalten" className="nav-feature" onClick={closeMenu} data-umami-event="nav-click" data-umami-event-location="header-chat">Website per Chat</Link>
                     <Link href="/referenzen" onClick={closeMenu}>Referenzen</Link>
                     <Link href="/wissen" onClick={closeMenu}>Wissen</Link>
                     <Link href="/ueber-uns" onClick={closeMenu}>Über uns</Link>

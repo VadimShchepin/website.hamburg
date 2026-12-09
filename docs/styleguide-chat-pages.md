@@ -107,11 +107,12 @@ Maximum five. Each answer starts with the answer, then the condition. No questio
 9. Add to `app/sitemap.js`, header or footer, related lists, relevant articles and `public/llms.txt`.
 10. Log to Werkbank.
 
-### Start page, as a direction
-- Hero on grain: h1 with what the business does in one noun phrase, one sentence, one button, below it a live proof (a real site being edited in the chat, or the Lighthouse result of a real client site).
-- Services as tiles with an icon, a one-line benefit and a starting price. No bullet lists per tile.
-- References as real screenshots with the one number that matters, only where it is true.
-- Contact as the same three-step flow as the check, not a long form.
+### Start page (as built, 12.2026)
+- White hero, no grain: h1 in Geist 600 on two or three lines, one customer-facing sentence (not "Ich baue ..."), Projekt anfragen plus the Google rating. Right half, bleeding to the viewport edge: a muted clip of a real business client (Steuerberater Hejzel: DE, PL, EN pages crossfaded) that plays once and rests on its last frame, with a one-line caption. Business clients in the hero, not private-customer niches like wedding photography. No browser frame, no numbers in the hero.
+- "Ausgewählte Arbeiten" directly after the hero: a horizontal gallery, one project in view and the next peeking. Image, title, one line, one link. A clip plays once when its slide is 60% visible; reduced motion shows the still. Designstudien sit in the same gallery, marked in their line and with "Interaktive Demo ansehen". No separate "Konzepte" block.
+- Numbers belong in the case studies, not on the start page.
+- Then services as tiles (icon, one-line benefit, starting price), reviews, the chat demo on grain, the founder block, FAQ, navy CTA.
+- Clips: record with `tools/sitepreview` (`--intro 7 -m 9 -d desktop`), trim to 3 to 4 s with ffmpeg, H.264 crf 26 to 27 without audio, poster = last frame as WebP, into `public/referenzen/home/clips/`. Components in `src/components/chatcms/HomeWork.jsx` (`Clip`, `Gallery`).
 - Open question: whether Fraunces and Geist replace Archivo site-wide. Decide on the start page first, then migrate section by section.
 
 ## 8. Known gaps

@@ -32,9 +32,9 @@ export default function Page() {
                 <div className="sw-table"><table>
                     <thead><tr><th scope="col">Aufgabe</th><th scope="col">Entwurf durch die KI</th><th scope="col">Bleibt bei Ihnen</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Angebot</th><td>Positionen, Mengen, Beschreibungstexte</td><td>Preise, Zuschläge, Risiko</td></tr>
-                        <tr><th scope="row">Leistungsnachweis</th><td>Text aus Notizen und Fotos</td><td>Prüfung und Unterschrift</td></tr>
-                        <tr><th scope="row">Anfragen</th><td>Zusammenfassung, fehlende Angaben, Antwortentwurf</td><td>Zusage und Termin</td></tr>
+                        <tr><th scope="row">Angebot</th><td data-label="Entwurf durch die KI">Positionen, Mengen, Beschreibungstexte</td><td data-label="Bleibt bei Ihnen">Preise, Zuschläge, Risiko</td></tr>
+                        <tr><th scope="row">Leistungsnachweis</th><td data-label="Entwurf durch die KI">Text aus Notizen und Fotos</td><td data-label="Bleibt bei Ihnen">Prüfung und Unterschrift</td></tr>
+                        <tr><th scope="row">Anfragen</th><td data-label="Entwurf durch die KI">Zusammenfassung, fehlende Angaben, Antwortentwurf</td><td data-label="Bleibt bei Ihnen">Zusage und Termin</td></tr>
                     </tbody>
                 </table></div>
                 <p className="cc-fine">Angebot und Leistungsnachweis sind in der gezeigten App gebaut. Das Sortieren von Anfragen ist ein Beispiel und hängt von Ihrem Postfach oder CRM ab. Wenn Sie zuerst mehr Kunden brauchen, beginnen Sie mit einer <Link href="/leistungen/webdesign-handwerker">Website für Ihren Betrieb</Link>.</p>

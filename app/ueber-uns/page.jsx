@@ -1,10 +1,14 @@
 import Link from 'next/link';
+import { Geist } from 'next/font/google';
+import '../../src/styles/sub-new.css';
 import AutoLinks from '../../src/components/AutoLinks';
 import Image from 'next/image';
 import Breadcrumbs from '../../src/components/Breadcrumbs';
 import HeroFacts from '../../src/components/HeroFacts';
 import ServiceCta from '../../src/components/ServiceCta';
 import { BUSINESS, SOCIAL_LINKS } from '../../src/lib/schema';
+
+const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
 
 export const metadata = {
     title: 'Über mich: Vadim Shchepin, Webentwickler in Hamburg',
@@ -55,7 +59,7 @@ export default function UeberUnsPage() {
     };
 
     return (
-        <>
+        <div className={`sub-new ${sans.variable}`}>
             <AutoLinks path="/ueber-uns">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
@@ -65,8 +69,7 @@ export default function UeberUnsPage() {
                     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Über uns' }]} />
                     <div className="subpage-hero-split about-hero">
                         <div>
-                        <p className="section-kicker animate-up">Über mich</p>
-                        <h1 className="subpage-title animate-up">Vadim Shchepin, Webentwickler in Hamburg: Ergebnisse statt Versprechen.</h1>
+                        <h1 className="subpage-title animate-up">Vadim Shchepin, Webentwickler in Hamburg</h1>
                         <p className="subpage-intro animate-up">
                             Ich bin kein Agentur-Netzwerk mit Account-Managern und Projektleitern zwischen Ihnen und der Arbeit. Sie arbeiten direkt mit mir, dem Menschen, der Ihre <Link href="/leistungen/webdesign">Website baut</Link>, Ihr <Link href="/leistungen/seo">SEO</Link> macht und Ihre <Link href="/leistungen/google-ads">Ads</Link> schaltet. Braucht ein Projekt zusätzliche Expertise, etwa bei Design, Text oder Fotografie, hole ich geprüfte Spezialisten dazu. Ihr Ansprechpartner und der Verantwortliche für das Ergebnis bleibe ich.
                         </p>
@@ -129,7 +132,6 @@ export default function UeberUnsPage() {
             <section className="about-expertise section">
                 <div className="container">
                     <div className="section-header text-center">
-                        <p className="section-kicker animate-up">Expertise</p>
                         <h2 className="section-title animate-up">Was ich mitbringe.</h2>
                     </div>
                     <div className="about-expertise-grid">
@@ -160,7 +162,6 @@ export default function UeberUnsPage() {
             <section className="about-tech section light-bg">
                 <div className="container">
                     <div className="section-header text-center">
-                        <p className="section-kicker animate-up">Kompetenz</p>
                         <h2 className="section-title animate-up">Technisch auf dem neuesten Stand.</h2>
                     </div>
                     <div className="about-tech-grid animate-up">
@@ -187,7 +188,6 @@ export default function UeberUnsPage() {
             <section className="about-social section">
                 <div className="container">
                     <div className="section-header text-center">
-                        <p className="section-kicker animate-up">Vernetzt</p>
                         <h2 className="section-title animate-up">Folgen Sie mir.</h2>
                     </div>
                     <div className="social-grid">
@@ -224,6 +224,6 @@ export default function UeberUnsPage() {
                 location="about-cta"
             />
             </AutoLinks>
-        </>
+        </div>
     );
 }

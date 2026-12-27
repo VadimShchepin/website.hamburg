@@ -27,10 +27,10 @@ export default function Page() {
                 <div className="sw-table"><table>
                     <thead><tr><th scope="col">Im Chat entstanden</th><th scope="col">Inhalt</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Seite zu B197</th><td>Vergleichstabelle, häufige Fragen, zwei Bilder in mehreren Größen, eigener WhatsApp-Link</td></tr>
-                        <tr><th scope="row">Sechs weitere Kursseiten</th><td>Eigenes Layout je Führerscheinklasse oder Anliegen, mit passender WhatsApp-Nachricht</td></tr>
-                        <tr><th scope="row">Kursübersicht</th><td>Alle Kurse auf einer Seite, dazu ein neuer Menüpunkt</td></tr>
-                        <tr><th scope="row">Startbereich</th><td>Neue Anordnung von Foto und Überschrift auf der Startseite</td></tr>
+                        <tr><th scope="row">Seite zu B197</th><td data-label="Inhalt">Vergleichstabelle, häufige Fragen, zwei Bilder in mehreren Größen, eigener WhatsApp-Link</td></tr>
+                        <tr><th scope="row">Sechs weitere Kursseiten</th><td data-label="Inhalt">Eigenes Layout je Führerscheinklasse oder Anliegen, mit passender WhatsApp-Nachricht</td></tr>
+                        <tr><th scope="row">Kursübersicht</th><td data-label="Inhalt">Alle Kurse auf einer Seite, dazu ein neuer Menüpunkt</td></tr>
+                        <tr><th scope="row">Startbereich</th><td data-label="Inhalt">Neue Anordnung von Foto und Überschrift auf der Startseite</td></tr>
                     </tbody>
                 </table></div>
             </Section>

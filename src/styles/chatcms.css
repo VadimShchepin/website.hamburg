@@ -696,3 +696,14 @@ body .hp.cp.vx .rf-hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.4rem); line-heigh
 @media (max-width: 640px) {
     .lp-tiers-2, .lp-tiers-3 { grid-template-columns: 1fr; }
 }
+
+/* Readable notes: real conditions stand in small print, so keep 4.5:1 or better */
+.cp { --faint: #666; }
+.cp.cc .cc-grain { --faint: #333; --mut: #333; }
+.cc-seg button.is-on img[src*="openai"] { filter: invert(1); }
+.lp-wide { margin-top: 1.6rem; }
+.lp-wide .lp-tier { padding: 1.4rem 1.5rem; }
+@media (max-width: 768px) {
+    .vx-cta .vx-actions { justify-content: center; }
+}
+@media (max-width: 768px) { .lp-overview .hp-service:last-child:nth-child(even) { grid-column: auto; } }

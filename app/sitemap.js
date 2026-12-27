@@ -415,12 +415,6 @@ export default async function sitemap() {
         },
         // Sonstige
         {
-            url: `${SITE_URL}/partner`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        {
             url: `${SITE_URL}/website-check`,
             lastModified: new Date(),
             changeFrequency: 'monthly',

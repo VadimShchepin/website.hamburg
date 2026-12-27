@@ -194,15 +194,8 @@ function Proof({ proof }) {
 }
 
 function Service({ s }) {
-    return (
-        <section id={s.id} className="cc-sec lp-service">
-            <div className="container">
-                <div className={`lp-grid${s.proof ? '' : ' is-solo'}`}>
-                    <div>
-                        <div className="cc-head">
-                            <h2>{s.title}</h2>
-                            <p>{s.text}</p>
-                        </div>
+    const wide = s.tiers.length === 3; // three cards need the full width
+    const tiers = (
                         <div className={`lp-tiers lp-tiers-${s.tiers.length}`}>
                             {s.tiers.map((t) => (
                                 <div key={t.label} className="lp-tier">
@@ -212,6 +205,9 @@ function Service({ s }) {
                                 </div>
                             ))}
                         </div>
+    );
+    const details = (
+        <>
                         <ul className="cc-ticks lp-ticks">
                             {s.includes.map((i) => <li key={i}><CheckIcon /> {i}</li>)}
                         </ul>
@@ -219,9 +215,23 @@ function Service({ s }) {
                         {s.more && (
                             <p className="lp-more"><Link href={s.more[0]} className="cc-link" data-umami-event="leistungen-more" data-umami-event-service={s.title}>{s.more[1]} <ArrowIcon size={16} /></Link></p>
                         )}
+        </>
+    );
+    return (
+        <section id={s.id} className="cc-sec lp-service">
+            <div className="container">
+                <div className={`lp-grid${s.proof ? '' : ' is-solo'}`}>
+                    <div>
+                        <div className="cc-head">
+                            <h2>{s.title}</h2>
+                            <p>{s.text}</p>
+                        </div>
+                        {!wide && tiers}
+                        {!wide && details}
                     </div>
                     {s.proof && <Proof proof={s.proof} />}
                 </div>
+                {wide && <div className="lp-wide">{tiers}{details}</div>}
                 {s.branches && (
                     <div className="lp-branches">
                         <h3>{s.heading || 'Webdesign für Ihre Branche'}</h3>
@@ -300,7 +310,7 @@ export default function ServicesPage() {
                         <div id="cta" className="vx-cta shader-host">
                             <ShaderBackdrop scene="cta" />
                             <h2>Kostenloses Erstgespräch</h2>
-                            <p>Sie beschreiben Ihr Projekt, ich antworte innerhalb von 24 Stunden mit einer Einschätzung und einem Festpreis.</p>
+                            <p>Sie beschreiben Ihr Projekt, ich antworte innerhalb von 24 Stunden mit einer ersten Einschätzung. Den Festpreis erhalten Sie nach dem Gespräch schriftlich.</p>
                             <div className="vx-actions">
                                 <Link href="/kontakt" className="vx-btn vx-btn-light" data-umami-event="cta-click" data-umami-event-location="services-cta">Projekt anfragen</Link>
                                 <a href="https://wa.me/4917632194754" target="_blank" rel="noopener noreferrer" className="vx-btn vx-btn-ghost" data-umami-event="whatsapp-click" data-umami-event-location="services-cta">WhatsApp</a>

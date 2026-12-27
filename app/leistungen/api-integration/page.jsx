@@ -23,10 +23,10 @@ export default function Page() {
                 <div className="sw-table"><table>
                     <thead><tr><th scope="col">System</th><th scope="col">Was übertragen wird</th><th scope="col">Zugriff</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Shopify</th><td>Produkttitel, Kategorietexte, Übersetzungen und Weiterleitungen eines Shops, mit Sicherung vor jeder Änderung</td><td>Lesen und schreiben</td></tr>
-                        <tr><th scope="row">sevdesk</th><td>Kontakte und frühere Angebote und Rechnungen, durchsuchbar in einer eigenen Anwendung</td><td>Nur lesen</td></tr>
-                        <tr><th scope="row">Google Ads und Search Console</th><td>Kosten, Suchbegriffe und Klicks für Monatsberichte</td><td>Nur lesen</td></tr>
-                        <tr><th scope="row">ChatGPT und Claude</th><td>Seiten und Inhalte einer Website, mit Vorschau und Freigabe</td><td>Lesen und schreiben</td></tr>
+                        <tr><th scope="row">Shopify</th><td data-label="Was übertragen wird">Produkttitel, Kategorietexte, Übersetzungen und Weiterleitungen eines Shops, mit Sicherung vor jeder Änderung</td><td data-label="Zugriff">Lesen und schreiben</td></tr>
+                        <tr><th scope="row">sevdesk</th><td data-label="Was übertragen wird">Kontakte und frühere Angebote und Rechnungen, durchsuchbar in einer eigenen Anwendung</td><td data-label="Zugriff">Nur lesen</td></tr>
+                        <tr><th scope="row">Google Ads und Search Console</th><td data-label="Was übertragen wird">Kosten, Suchbegriffe und Klicks für Monatsberichte</td><td data-label="Zugriff">Nur lesen</td></tr>
+                        <tr><th scope="row">ChatGPT und Claude</th><td data-label="Was übertragen wird">Seiten und Inhalte einer Website, mit Vorschau und Freigabe</td><td data-label="Zugriff">Lesen und schreiben</td></tr>
                     </tbody>
                 </table></div>
                 <p className="cc-fine">Weitere Systeme prüfe ich anhand ihrer Dokumentation, bevor ich ein Angebot mache.</p>

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Geist } from 'next/font/google';
+import '../../../src/styles/sub-new.css';
 import '../../../src/styles/bands-a.css';
 import AutoLinks from '../../../src/components/AutoLinks';
 import Breadcrumbs from '../../../src/components/Breadcrumbs';
@@ -9,6 +11,8 @@ import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
 import { BUSINESS } from '../../../src/lib/schema';
+
+const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
 
 export const metadata = {
     title: 'Webdesigner in Hamburg: Websites ab 1.500 € Festpreis',
@@ -64,7 +68,7 @@ export default function WebdesignPage() {
     };
 
     return (
-        <>
+        <div className={`sub-new ${sans.variable}`}>
             <AutoLinks path="/leistungen/webdesign">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
@@ -78,8 +82,7 @@ export default function WebdesignPage() {
                     ]} />
                     <div className="subpage-hero-split">
                         <div>
-                        <p className="section-kicker animate-up">Webdesign & Entwicklung</p>
-                        <h1 className="subpage-title animate-up">Webdesigner in Hamburg: professionelle Websites für Unternehmen.</h1>
+                        <h1 className="subpage-title animate-up">Webdesigner in Hamburg: professionelle Websites für Unternehmen</h1>
                         <p className="subpage-intro animate-up">
                             Ihre Website ist oft der erste Eindruck, den ein potenzieller Kunde von Ihrem Unternehmen bekommt. Wenige Sekunden entscheiden, ob er bleibt oder abspringt. Ich sorge dafür, dass er bleibt und anfragt.
                         </p>
@@ -320,6 +323,6 @@ export default function WebdesignPage() {
             <RelatedServices exclude="webdesign" />
             <ServiceCta text="Lassen Sie uns über Ihre neue Website sprechen. Im kostenlosen Erstgespräch analysiere ich Ihre aktuelle Situation und zeige Ihnen konkret, was möglich ist." />
             </AutoLinks>
-        </>
+        </div>
     );
 }

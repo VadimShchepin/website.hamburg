@@ -3,14 +3,13 @@ import '../../src/styles/software.css';
 import Link from 'next/link';
 import Breadcrumbs from '../../src/components/Breadcrumbs';
 import FaqPanel from '../../src/components/chatcms/FaqPanel';
-import { Fraunces, Geist } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import SiteBuilder from '../../src/components/chatcms/SiteBuilder';
 import ConnectBlock from '../../src/components/chatcms/ConnectBlock';
 import TaskCheck from '../../src/components/chatcms/TaskCheck';
 import { ArrowIcon, CheckIcon, Logo } from '../../src/components/chatcms/Icons';
 import { BUSINESS } from '../../src/lib/schema';
 
-const serif = Fraunces({ subsets: ['latin'], axes: ['SOFT', 'opsz'], variable: '--cp-serif', display: 'swap' });
 const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
 
 const SYSTEMS = [
@@ -53,14 +52,14 @@ export default function WebsitePerChatPage() {
     };
 
     return (
-        <main className={`cc cp vx ${serif.variable} ${sans.variable}`}>
+        <main className={`cc cp vx hp ${sans.variable}`}>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
 
             <section className="cc-hero cc-grain">
                 <div className="container">
                     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Leistungen', href: '/leistungen' }, { label: 'Website per ChatGPT verwalten' }]} />
                     <div className="cc-hero-head">
-                        <h1>Website per ChatGPT verwalten.</h1>
+                        <h1>Website per ChatGPT verwalten</h1>
                         <p className="cc-lead">Sie schreiben im Chat, was sich ändern soll. Der Assistent ändert Ihre Website, Sie prüfen die Vorschau und geben frei.</p>
                         <div className="cc-hero-cta">
                             <Link href="#check" className="vx-btn vx-btn-dark" data-umami-event="cp-hero-cta">Sofort-Check starten <ArrowIcon /></Link>

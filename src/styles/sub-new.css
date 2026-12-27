@@ -1,0 +1,29 @@
+/* Older subpages in the look of the start page: Geist, rounded cards, no kickers,
+   no section numbers. Wrap the page in <div className={`sub-new ${sans.variable}`}>. */
+.sub-new {
+    --font-vx: var(--cp-sans);
+    --font-vx-display: var(--cp-sans);
+    --vx-font: var(--cp-sans);
+    --font-heading: var(--cp-sans), system-ui, sans-serif;
+    --font-body: var(--cp-sans), system-ui, sans-serif;
+    --font-display: var(--cp-sans), system-ui, sans-serif;
+    font-family: var(--font-body);
+}
+body .sub-new :is(h1, h2, h3) { font-weight: 600; letter-spacing: -0.035em; }
+body .sub-new .subpage-title { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.03; letter-spacing: -0.045em; }
+.sub-new .subpage-hero { background: #fff; }
+.sub-new .section-kicker { display: none; }
+.sub-new .sx-jumpnav a span { display: none; }
+.sub-new :is(dd, dt, strong, b) { font-family: inherit; }
+.sub-new .hero-facts dd { font-weight: 600; letter-spacing: -0.02em; }
+/* !important: the global reset sets every radius to 0 !important */
+.sub-new :is(.hero-facts > div, .subpage-takeaway, .subpage-stat, .subpage-feature, .subpage-price-col, .sp-step, .subpage-case-card, .related-card, .about-values-card, .about-expertise-item, .about-tech-area, .social-card, .subpage-hero-media img) { border-radius: 18px !important; }
+.sub-new .subpage-case-card { overflow: hidden; }
+.sub-new .social-icon { border-radius: 12px !important; }
+.sub-new .vx-btn { border-radius: 999px !important; }
+.sub-new .vx-cta { border-radius: 22px !important; }
+/* the scope variables of the old template are resolved further up, so set them again */
+.sub-new, .sub-new * { --sx-display: var(--cp-sans), system-ui, sans-serif; }
+body .sub-new :is(h2, .vx-cta h2, .subpage-stat-value, .sp-price-value, .sp-step-num, .related-price, .about-expertise-num) { font-family: var(--cp-sans), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; }
+body .sub-new .sx-band-head::before, body .sub-new .sx-band-head h2::before { content: none; display: none; }
+.sub-new .subpage-figure img { border-radius: 18px !important; }

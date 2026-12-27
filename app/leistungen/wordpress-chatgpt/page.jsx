@@ -23,9 +23,9 @@ export default function Page() {
                 <div className="sw-table"><table>
                     <thead><tr><th scope="col">Weg</th><th scope="col">Geeignet für</th><th scope="col">Grenzen</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">KI-Plugin in WordPress</th><td>Texte im Editor schreiben und umformulieren</td><td>Sie arbeiten weiter in WordPress, oft kommen Kosten für einen API-Zugang hinzu</td></tr>
-                        <tr><th scope="row">Offizieller MCP Adapter</th><td>WordPress aus ChatGPT oder Claude heraus bedienen</td><td>Welche Aktionen es gibt, muss erst freigeschaltet oder ergänzt werden</td></tr>
-                        <tr><th scope="row">Eigene Anbindung</th><td>Elementor-Seiten, eigene Inhaltstypen, feste Freigaberegeln</td><td>Einmaliger Entwicklungsaufwand</td></tr>
+                        <tr><th scope="row">KI-Plugin in WordPress</th><td data-label="Geeignet für">Texte im Editor schreiben und umformulieren</td><td data-label="Grenzen">Sie arbeiten weiter in WordPress, oft kommen Kosten für einen API-Zugang hinzu</td></tr>
+                        <tr><th scope="row">Offizieller MCP Adapter</th><td data-label="Geeignet für">WordPress aus ChatGPT oder Claude heraus bedienen</td><td data-label="Grenzen">Welche Aktionen es gibt, muss erst freigeschaltet oder ergänzt werden</td></tr>
+                        <tr><th scope="row">Eigene Anbindung</th><td data-label="Geeignet für">Elementor-Seiten, eigene Inhaltstypen, feste Freigaberegeln</td><td data-label="Grenzen">Einmaliger Entwicklungsaufwand</td></tr>
                     </tbody>
                 </table></div>
                 <p className="cc-fine">Mehr zum MCP Adapter im <a href="https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/" target="_blank" rel="noopener noreferrer" className="cc-link">Entwicklerblog von WordPress</a>.</p>

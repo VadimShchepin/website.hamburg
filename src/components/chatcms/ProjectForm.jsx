@@ -36,7 +36,7 @@ export default function ProjectForm({ topic: fixed, location, submitLabel = 'Anf
         e.preventDefault();
         const email = values.email.trim();
         const phone = values.phone.trim();
-        const problem = !topic ? 'Bitte wählen Sie ein Thema.'
+        const problem = !topic && !values.message.trim() ? 'Bitte wählen Sie ein Thema oder beschreiben Sie kurz, worum es geht.'
             : !values.name.trim() ? 'Bitte geben Sie Ihren Namen an.'
                 : !email && !phone ? 'Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer an.'
                     : email && !isEmail(email) ? 'Bitte prüfen Sie die E-Mail-Adresse.'
@@ -45,11 +45,11 @@ export default function ProjectForm({ topic: fixed, location, submitLabel = 'Anf
         if (problem) return;
         setState('sending');
         try {
-            const shown = Object.fromEntries(topic.fields.filter((f) => details[f.name]).map((f) => [f.name, details[f.name]]));
+            const shown = Object.fromEntries((topic?.fields || []).filter((f) => details[f.name]).map((f) => [f.name, details[f.name]]));
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...values, thema, website: topic.fields.some((f) => f.name === 'website') ? values.website : '', details: shown }),
+                body: JSON.stringify({ ...values, thema, website: topic?.fields.some((f) => f.name === 'website') ? values.website : '', details: shown }),
             });
             if (!res.ok) {
                 const data = await res.json().catch(() => ({}));
@@ -86,12 +86,12 @@ export default function ProjectForm({ topic: fixed, location, submitLabel = 'Anf
                 </fieldset>
             )}
 
+            <label className="cc-f">
+                <span>{topic ? topic.message : 'Worum geht es?'}</span>
+                <textarea rows="4" value={values.message} onChange={set('message')} maxLength={5000} />
+            </label>
             {topic && (
                 <>
-                    <label className="cc-f">
-                        <span>{topic.message}</span>
-                        <textarea rows="4" value={values.message} onChange={set('message')} maxLength={5000} />
-                    </label>
                     {topic.fields.map((f) => f.type === 'choice' ? (
                         <fieldset key={f.name} className="pf-topics pf-choice">
                             <legend>{f.label} <small>(optional)</small></legend>

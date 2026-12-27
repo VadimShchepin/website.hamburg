@@ -33,7 +33,7 @@ export default function Page() {
             <Section title="Beispiel: der MCP-Server dieser Website" text="Neue Artikel und Seiten auf webseite.hamburg lassen sich über einen eigenen MCP-Server anlegen. Das sind seine wichtigsten Funktionen.">
                 <div className="sw-table"><table>
                     <thead><tr><th scope="col">Funktion</th><th scope="col">Aufgabe</th><th scope="col">Zugriff</th></tr></thead>
-                    <tbody>{tools.map(([n, d, a]) => <tr key={n}><td><code>{n}</code></td><td>{d}</td><td>{a}</td></tr>)}</tbody>
+                    <tbody>{tools.map(([n, d, a]) => <tr key={n}><td><code>{n}</code></td><td data-label="Aufgabe">{d}</td><td data-label="Zugriff">{a}</td></tr>)}</tbody>
                 </table></div>
                 <p className="cc-fine">Der Assistent ist angewiesen, erst auf Ihre ausdrückliche Freigabe zu veröffentlichen. Handgebaute Seiten wie diese hier sind Code und für ihn gesperrt.</p>
             </Section>

@@ -245,7 +245,7 @@ export default function HomePage() {
                         <div id="cta" className="vx-cta shader-host">
                             <ShaderBackdrop scene="cta" />
                             <h2>Kostenloses Erstgespräch</h2>
-                            <p>Sie beschreiben Ihr Projekt, ich antworte innerhalb von 24 Stunden mit einer Einschätzung und einem Festpreis.</p>
+                            <p>Sie beschreiben Ihr Projekt, ich antworte innerhalb von 24 Stunden mit einer ersten Einschätzung. Den Festpreis erhalten Sie nach dem Gespräch schriftlich.</p>
                             <div className="vx-actions">
                                 <Link href="/kontakt" className="vx-btn vx-btn-light" data-umami-event="cta-click" data-umami-event-location="cta-section">Projekt anfragen</Link>
                                 <a href="https://wa.me/4917632194754" target="_blank" rel="noopener noreferrer" className="vx-btn vx-btn-ghost" data-umami-event="whatsapp-click" data-umami-event-location="cta-section">WhatsApp</a>

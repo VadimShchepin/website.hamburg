@@ -28,10 +28,10 @@ export default function Page() {
                 <div className="sw-table"><table>
                     <thead><tr><th scope="col">Eingang</th><th scope="col">Was die Software übernimmt</th><th scope="col">Was der Mensch prüft</th></tr></thead>
                     <tbody>
-                        <tr><td>Diktat nach der Besichtigung</td><td>Angebotsentwurf mit Positionen, Mengen und Preisen aus der Preisliste</td><td>Fehlende Preise, Kunde, Freigabe des PDF</td></tr>
-                        <tr><td>Notizen und Fotos vom Einsatz</td><td>Entwurf des Leistungsnachweises</td><td>Text, Mängel, Unterschriften</td></tr>
-                        <tr><td>Daten aus Google Ads, Search Console und Webanalyse</td><td>Abruf und Aufbereitung für den Monatsbericht</td><td>Bewertung und Empfehlungen</td></tr>
-                        <tr><td>Hunderte Produkttitel im Shop</td><td>Export, Prüfung gegen Regeln, Rückspielen über die Schnittstelle</td><td>Freigabe der neuen Titel</td></tr>
+                        <tr><td>Diktat nach der Besichtigung</td><td data-label="Was die Software übernimmt">Angebotsentwurf mit Positionen, Mengen und Preisen aus der Preisliste</td><td data-label="Was der Mensch prüft">Fehlende Preise, Kunde, Freigabe des PDF</td></tr>
+                        <tr><td>Notizen und Fotos vom Einsatz</td><td data-label="Was die Software übernimmt">Entwurf des Leistungsnachweises</td><td data-label="Was der Mensch prüft">Text, Mängel, Unterschriften</td></tr>
+                        <tr><td>Daten aus Google Ads, Search Console und Webanalyse</td><td data-label="Was die Software übernimmt">Abruf und Aufbereitung für den Monatsbericht</td><td data-label="Was der Mensch prüft">Bewertung und Empfehlungen</td></tr>
+                        <tr><td>Hunderte Produkttitel im Shop</td><td data-label="Was die Software übernimmt">Export, Prüfung gegen Regeln, Rückspielen über die Schnittstelle</td><td data-label="Was der Mensch prüft">Freigabe der neuen Titel</td></tr>
                     </tbody>
                 </table></div>
                 <p className="cc-fine">Die beiden ersten Abläufe sind Teil einer funktionsfähigen Demo mit Beispieldaten.</p>

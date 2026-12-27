@@ -4,7 +4,8 @@ import PageShell, { Section, pageMeta } from '../../src/components/chatcms/PageS
 const path = '/partner';
 const DESC = 'Entwicklungspartner für IT-Dienstleister, Berater, Designer und Marketing-Freelancer: Sie stellen den Kontakt her, ich übernehme Technik und Umsetzung.';
 
-export const metadata = pageMeta({ path, title: 'Partner werden: Webentwicklung und Software aus Hamburg', description: DESC });
+// Not indexed until the commission terms are final.
+export const metadata = { ...pageMeta({ path, title: 'Partner werden: Webentwicklung und Software aus Hamburg', description: DESC }), robots: { index: false, follow: true } };
 
 const faq = [
     { q: 'Wie hoch ist die Provision?', a: 'Wir vereinbaren sie schriftlich, bevor Sie den ersten Kontakt herstellen. Voraussetzung ist, dass aus der Empfehlung ein Auftrag wird.' },

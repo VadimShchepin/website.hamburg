@@ -37,7 +37,7 @@ export default function Page() {
                 </table></div>
                 <p className="cc-fine">Der Assistent ist angewiesen, erst auf Ihre ausdrückliche Freigabe zu veröffentlichen. Handgebaute Seiten wie diese hier sind Code und für ihn gesperrt.</p>
             </Section>
-            <Section title="Regeln gehören in den Server" text="Eine Anweisung im Chat kann übersehen werden. Was wirklich gelten muss, setzt der Server durch.">
+            <Section title="Was der Server selbst durchsetzt" text="Diese Regeln gelten unabhängig davon, was im Chat steht. Die Freigabe vor dem Veröffentlichen ist ein Schritt im Chat, eine zusätzliche Sperre baue ich auf Wunsch ein.">
                 <ul className="cc-ticks">
                     {['Anmeldung über OAuth mit kurzlebigen Zugriffsschlüsseln', 'Lesende und schreibende Funktionen getrennt gekennzeichnet', 'Eingaben werden geprüft und bereinigt, unzulässige Texte abgelehnt', 'Jeder neue Seiteninhalt wird als Revision gespeichert', 'Vorschau mit privatem, zeitlich begrenztem Link'].map((t) => <li key={t}><CheckIcon /> {t}</li>)}
                 </ul>

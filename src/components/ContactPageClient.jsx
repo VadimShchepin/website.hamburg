@@ -27,7 +27,7 @@ export default function ContactPage() {
                             <a href="https://wa.me/4917632194754" target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp-click" data-umami-event-location="contact-page">WhatsApp</a>
                             <a href="mailto:hallo@webseite.hamburg" data-umami-event="email-click" data-umami-event-location="contact-page">hallo@webseite.hamburg</a>
                         </div>
-                        <p>Treffen in Hamburg nach Absprache, sonst per Video. Eine ausführliche Prüfung Ihrer Website erhalten Sie kostenlos über das <Link href="/leistungen/website-audit" className="cc-link">Website-Audit</Link>.</p>
+                        <p>Treffen in Hamburg nach Absprache, sonst per Video. Was die kostenlose Prüfung Ihrer Website umfasst, steht unter <Link href="/leistungen/website-audit" className="cc-link">Website-Audit</Link>.</p>
                     </aside>
                 </div>
             </section>

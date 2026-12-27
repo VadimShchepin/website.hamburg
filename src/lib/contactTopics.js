@@ -9,7 +9,7 @@ export const TOPICS = [
     { key: 'website-neu', label: 'Neue Website', message: 'Worum geht es auf der Website?', fields: [
         { name: 'verwaltung', label: 'Wie möchten Sie die Website später pflegen?', type: 'choice', options: ['Per ChatGPT oder Claude', 'Mit einem CMS', 'Das übernehmen Sie für mich', 'Weiß ich noch nicht'] },
     ] },
-    { key: 'website-bestehend', label: 'Bestehende Website verbessern', message: 'Was soll besser werden?', fields: [website] },
+    { key: 'website-bestehend', label: 'Website kostenlos prüfen lassen', message: 'Was soll an Ihrer Website besser werden?', fields: [website] },
     { key: 'onlineshop', label: 'Onlineshop', message: 'Was verkaufen Sie, und was fehlt heute?', fields: [
         website,
         { name: 'shopsystem', label: 'Shopsystem', type: 'choice', options: ['Shopify', 'WooCommerce', 'Shopware', 'Anderes', 'Noch keins'] },

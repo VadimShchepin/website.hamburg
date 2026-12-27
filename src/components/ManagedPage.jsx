@@ -104,7 +104,7 @@ export default function ManagedPage({ pub, content, path, preview = false }) {
                         <div className="cta-box bull-boundary">
                             <h3>Kostenlose Website-Analyse</h3>
                             <p>Wollen Sie wissen, wie Ihre Website abschneidet? Ich analysiere Performance, SEO und Conversion-Potenzial, kostenlos und ehrlich.</p>
-                            <Link href="/kontakt" className="button button-primary" data-umami-event="cta-click" data-umami-event-location="managed-page-cta">Jetzt Analyse anfordern</Link>
+                            <Link href="/kontakt?thema=website-bestehend" className="button button-primary" data-umami-event="cta-click" data-umami-event-location="managed-page-cta">Jetzt Analyse anfordern</Link>
                         </div>
                     </aside>
                 </div>

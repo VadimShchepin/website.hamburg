@@ -33,7 +33,7 @@ export default function Page() {
                 <RequestTabs items={requests} />
                 <p className="lp-more"><Link href="/referenzen/angebote-per-sprache" className="cc-link">Angebote per Sprache ausprobieren <ArrowIcon size={16} /></Link></p>
             </Section>
-            <Section title="Ihre bestehenden Systeme bleiben" text="Zwischen Assistent und Software liegt eine eigene Verbindung. Sie kennt die erlaubten Aktionen und hält sich daran, unabhängig davon, was im Chat steht.">
+            <Section title="Ihre bestehenden Systeme bleiben" text="Zwischen Assistent und Software liegt eine eigene Verbindung. Sie bietet dem Assistenten nur die Aktionen an, die wir vorher festgelegt haben.">
                 <div className="sw-map">
                     <div><h3>Ihr Assistent</h3><ul><li><GptIcon size={22} /> ChatGPT</li><li><ClaudeIcon size={22} /> Claude</li></ul></div>
                     <ArrowIcon size={26} />

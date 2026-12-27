@@ -36,8 +36,8 @@ const groups = [
     },
     {
         id: 'software',
-        title: 'Software und KI',
-        text: 'Eigene Anwendungen und Websites, die sich per Chat pflegen lassen.',
+        title: 'Software',
+        text: 'Anwendungen für Arbeitsabläufe, die über eine Website hinausgehen.',
         items: pick(['glapp', 'solovei']),
     },
     {

@@ -10,6 +10,7 @@ export default function ServiceCta({ title = 'Bereit für den nächsten Schritt?
                 title={title}
                 text={text || 'Kostenloses Erstgespräch, unverbindlich und konkret. Ich sage Ihnen ehrlich, wo das Potenzial liegt.'}
                 primaryLabel={primaryLabel}
+                primaryHref={/Analyse|Audit/.test(primaryLabel) ? '/kontakt?thema=website-bestehend' : '/kontakt'}
                 location={location}
             />
         </div>

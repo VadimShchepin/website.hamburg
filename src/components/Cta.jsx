@@ -31,7 +31,7 @@ export default function Cta() {
                     </ul>
                     <p className="cta-urgency">Noch {count} Projektplätze frei im {nextMonth}, danach Warteliste.</p>
                     <div className="cta-actions mt-4">
-                        <Link href="/kontakt" className="button button-primary button-large" data-umami-event="cta-click" data-umami-event-location="cta-section">
+                        <Link href="/kontakt?thema=website-bestehend" className="button button-primary button-large" data-umami-event="cta-click" data-umami-event-location="cta-section">
                             Jetzt Analyse anfordern
                         </Link>
                         <a href="tel:+4917632194754" className="cta-phone" data-umami-event="phone-call" data-umami-event-location="cta-section">

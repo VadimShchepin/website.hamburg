@@ -232,6 +232,7 @@ export default function GlSommerCaseStudy() {
                         </ol>
                     </div>
 
+                    <p className="animate-up">Für denselben Betrieb habe ich eine App entwickelt, die aus einem Diktat einen Angebotsentwurf macht: <Link href="/referenzen/angebote-per-sprache">Angebote per Sprache ausprobieren</Link>.</p>
                     <h2 className="animate-up">Was ich gelernt habe</h2>
                     <p className="animate-up">
                         Hier stand früher eine viel größere Zahl: über 700 &quot;lokale Aktionen&quot; in einem Monat. Sie stammte aus einem einzigen Monat, März 2026, aus der Smart-Kampagne vor meinem Umbau. Und 597 dieser Aktionen waren Interaktionen mit dem Unternehmensprofil bei Google, keine Anfragen. Ich habe die Zahl gestrichen. Die Lehre daraus gebe ich jedem Kunden mit: Bevor man eine Conversion feiert, schaut man nach, was sie eigentlich zählt.

@@ -10,6 +10,8 @@ const allServices = [
     { slug: 'google-ads', title: 'Google & Local Ads', desc: 'Sofort Anfragen über bezahlte Suche', price: 'Ab 500/Mt.' },
     { slug: 'chatgpt-ads', title: 'ChatGPT Ads', desc: 'Werbung in ChatGPT, neu in Deutschland', price: 'Ab 1.000/Mt.' },
     { slug: 'website-per-chat', href: '/website-per-chat-verwalten', title: 'Website per ChatGPT verwalten', desc: 'Änderungen im Chat, mit Vorschau und Freigabe', price: 'Ab 990' },
+    { slug: 'ki-integration', title: 'KI-Integration', desc: 'ChatGPT oder Claude mit Ihren Systemen verbinden', price: 'Ab 990' },
+    { slug: 'softwareentwicklung', title: 'Softwareentwicklung', desc: 'Web-Apps und interne Werkzeuge', price: 'Festpreis' },
     { slug: 'website-audit', title: 'Website-Audit', desc: 'Kostenlose Analyse Ihrer Website', price: 'Kostenlos' },
 ];
 

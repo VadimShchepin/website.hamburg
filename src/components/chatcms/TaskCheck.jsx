@@ -64,7 +64,7 @@ function CmsIcon({ label, size = 40 }) {
     );
 }
 
-export default function TaskCheck() {
+export default function TaskCheck({ autoFocus = true }) {
     const [step, setStep] = useState(1);
     const [website, setWebsite] = useState('');
     const [sel, setSel] = useState(['page', 'hours']);
@@ -147,7 +147,7 @@ export default function TaskCheck() {
                     <form onSubmit={(e) => e.preventDefault()} noValidate>
                         <label className="cc-f">
                             <span>Wie lautet die Adresse Ihrer Website?</span>
-                            <input type="text" inputMode="url" autoComplete="url" placeholder="www.ihre-website.de" value={website} onChange={(e) => setWebsite(e.target.value)} autoFocus />
+                            <input type="text" inputMode="url" autoComplete="url" placeholder="www.ihre-website.de" value={website} onChange={(e) => setWebsite(e.target.value)} autoFocus={autoFocus} />
                         </label>
                         {err && <p className="cc-err" role="alert">{err}</p>}
                         <p className="cc-fine">Die Erkennung startet automatisch, sobald die Adresse vollständig ist.</p>

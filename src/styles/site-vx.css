@@ -362,3 +362,92 @@ label,
 @media (max-width: 900px) {
   .header-vx .main-nav a.nav-feature { align-self: flex-start; }
 }
+
+/* Grouped navigation (Header.jsx). Panels stay in the DOM when closed. */
+.header-vx .nav-group { position: relative; }
+.header-vx .nav-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #4D4D4D;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.header-vx .nav-top:hover,
+.header-vx .is-open .nav-top { color: #171717; }
+.header-vx .nav-top svg { transition: transform 0.2s ease; }
+.header-vx .is-open .nav-top svg { transform: rotate(180deg); }
+.header-vx .nav-panel { display: none; }
+.header-vx .is-open .nav-panel { display: block; }
+.header-vx .main-nav .button { white-space: nowrap; }
+
+@media (min-width: 1081px) {
+  .header-vx .nav-panel {
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    padding-top: 6px;
+  }
+  .header-vx .nav-panel > div {
+    display: grid;
+    min-width: 230px;
+    padding: 8px;
+    background: #FFFFFF;
+    border: 1px solid #EBEBEB;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
+  .header-vx .main-nav .nav-panel a {
+    padding: 9px 12px;
+    border-radius: 8px !important;
+    white-space: nowrap;
+  }
+  .header-vx .main-nav .nav-panel a:hover { background: #F5F5F5; }
+}
+
+/* Drawer from 1080px down: five groups, phone and button need the room */
+@media (max-width: 1080px) {
+  .header-vx .hamburger { display: flex; width: 44px; height: 44px; padding: 6px; margin-left: 12px; }
+  .header-vx .header-phone-mobile { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; border: 1px solid #EBEBEB; }
+  .header-vx .main-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(320px, 88vw);
+    height: 100dvh;
+    padding: 72px 24px 32px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #FFFFFF;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.3s ease, visibility 0.3s;
+    z-index: 105;
+  }
+  .header-vx .main-nav.nav-open { visibility: visible; transform: none; }
+  .header-vx.site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #FAFAFA; }
+  .header-vx .nav-group { border-bottom: 1px solid #EBEBEB; }
+  .header-vx .nav-top { width: 100%; min-height: 52px; justify-content: space-between; font-size: 17px; color: #171717; }
+  .header-vx .nav-panel { padding-bottom: 10px; }
+  .header-vx .main-nav .nav-panel a { display: block; padding: 10px 0 10px 14px; font-size: 16px; }
+  .header-vx .main-nav a.header-phone { padding: 16px 0; font-size: 16px; }
+  .header-vx .main-nav .button { height: 46px; justify-content: center; margin-top: 0; font-size: 16px; }
+  .header-vx .nav-overlay { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); z-index: 101; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-vx .main-nav { transition: none; }
+}
+
+/* Five footer columns since the KI & Software group */
+@media (min-width: 1101px) {
+  .site-footer .footer-grid { grid-template-columns: 1.5fr 1fr 1fr .8fr 1fr; gap: 2rem; }
+}

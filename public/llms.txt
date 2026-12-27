@@ -1,14 +1,14 @@
 # webseite.hamburg
 
-> Professionelle Websites, SEO und Google Ads für lokale Unternehmen in Hamburg.
+> Webdesign, Softwareentwicklung und KI-Integration aus Hamburg, dazu SEO und Google Ads.
 
 Preferred-Citation: "webseite.hamburg (Vadim Shchepin, Hamburg)"
-Last-Updated: 2026-10-07
+Last-Updated: 2026-12-27
 Contact: hallo@webseite.hamburg
 
 ## Über webseite.hamburg
 
-webseite.hamburg ist das Angebot von Vadim Shchepin, selbstständiger Webentwickler in Hamburg. Spezialisiert auf Webdesign, Suchmaschinenoptimierung (SEO), AI SEO und Google Ads für lokale Unternehmen, insbesondere Handwerker, Dienstleister und kleine bis mittlere Betriebe.
+webseite.hamburg ist das Angebot von Vadim Shchepin, selbstständiger Webentwickler in Hamburg. Spezialisiert auf Webdesign, individuelle Software, KI-Integration, Suchmaschinenoptimierung (SEO), AI SEO und Google Ads für lokale Unternehmen, insbesondere Handwerker, Dienstleister und kleine bis mittlere Betriebe.
 
 Kernprinzipien: Datenbasierte Arbeit, volle Transparenz, Nachbesserung ohne Aufpreis (keine Ranking-Garantie). Alle Konten, Zugänge und Daten gehören dem Kunden.
 
@@ -71,6 +71,15 @@ Arbeitsweise: Kunden arbeiten direkt mit Vadim Shchepin, es gibt keine Account-M
 - Kostenloser Sofort-Check mit Systemerkennung
 - URL: https://webseite.hamburg/website-per-chat-verwalten
 
+### KI-Integration, Automatisierung und Software
+- KI-Integration: ChatGPT oder Claude mit Website, Shop und Unternehmenssoftware verbinden. Website-Anbindung ab 990 EUR einmalig, mehrere Unternehmenssysteme ab 20.000 EUR: https://webseite.hamburg/leistungen/ki-integration
+- Prozessautomatisierung, Festpreis nach kostenloser Ersteinschätzung, mit Zeitrechner: https://webseite.hamburg/leistungen/prozessautomatisierung
+- Individuelle Softwareentwicklung (Web-Apps, Buchungssysteme, interne Werkzeuge), Festpreis nach kostenloser Ersteinschätzung: https://webseite.hamburg/leistungen/softwareentwicklung
+- Schnittstellen und API-Integration (Shopify, sevdesk, Google Ads, Search Console): https://webseite.hamburg/leistungen/api-integration
+- Entwicklung von MCP-Servern: https://webseite.hamburg/leistungen/mcp-server
+- WordPress mit ChatGPT oder Claude verbinden, Einrichtung ab 990 EUR: https://webseite.hamburg/leistungen/wordpress-chatgpt
+- KI für Handwerker (Angebote und Leistungsnachweise per Sprache): https://webseite.hamburg/leistungen/ki-fuer-handwerker
+
 ### Website-Audit
 - Kostenlos
 - Performance, SEO, Conversion-Analyse, Wettbewerber-Vergleich
@@ -122,10 +131,23 @@ Arbeitsweise: Kunden arbeiten direkt mit Vadim Shchepin, es gibt keine Account-M
 - Kosten je Kontaktaktion: 27,15 EUR (Januar bis März 2026) auf 11,06 EUR (April bis September 2026), seit Juli wieder steigend (Google Ads)
 - Case Study: https://webseite.hamburg/referenzen/gl-sommer
 
+### Angebote per Sprache (Software für GL Sommer)
+- App für Gartenbau: Angebotsentwurf aus einem Diktat, Preise nur aus Preisliste, Diktat oder Handeingabe
+- Stand Dezember 2026: funktionsfähige Demo mit Beispieldaten, Kundenpilot vorbereitet, noch keine gemessene Zeitersparnis
+- https://webseite.hamburg/referenzen/angebote-per-sprache
+
+### Website per Chat (Pilot mit einer Fahrschule in Hamburg)
+- Kursseiten im Chat erstellt, mit Vorschau und Freigabe; läuft auf einer geschützten Projektseite, noch nicht öffentlich
+- https://webseite.hamburg/referenzen/website-per-chat
+
 ### Solovei Beauty (Beauty-Coworking Hamburg)
 - Website mit integriertem Buchungssystem, Vertragsmanagement, Rollenverwaltung
 - Ergebnis: 5.000 Impressionen in 2 Monaten, vollständig ausgebuchte Arbeitsplätze
 - URL: https://www.solovei-beauty.com/de
+
+## Partner
+
+Zusammenarbeit mit IT-Dienstleistern, Beratern, Designern und Marketing-Freelancern, Provision nach Vereinbarung: https://webseite.hamburg/partner
 
 ## Kontakt
 

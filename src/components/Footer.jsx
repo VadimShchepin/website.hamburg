@@ -12,7 +12,7 @@ export default function Footer() {
                 <div className="footer-brand">
                     <img src="/logo_red_transparent.webp" alt="webseite.hamburg Logo" width="80" height="75" />
                     <p className="mt-2" style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                        Professionelle Websites, SEO und Google Ads für lokale Unternehmen in Hamburg. Messbar. Transparent. Ergebnisorientiert.
+                        Webdesign, Softwareentwicklung und KI-Integration aus Hamburg. Dazu SEO und Google Ads.
                     </p>
                     <p className="mt-2" style={{ fontSize: '0.8rem' }}>
                         <a href="https://aiseo.hamburg/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.45)' }}>
@@ -28,10 +28,20 @@ export default function Footer() {
                     <Link href="/leistungen/conversion-optimierung">Conversion-Optimierung</Link>
                     <Link href="/leistungen/google-ads">Google Ads Management</Link>
                     <Link href="/leistungen/chatgpt-ads">ChatGPT Ads</Link>
-                    <Link href="/website-per-chat-verwalten">Website per ChatGPT verwalten</Link>
                     <Link href="/leistungen/website-audit">Website-Audit</Link>
                     <Link href="/website-check">Kostenloser Website-Check</Link>
                     <Link href="/leistungen/website-erstellen-lassen">Website erstellen lassen</Link>
+                </div>
+                <div className="footer-links">
+                    <h4>KI &amp; Software</h4>
+                    <Link href="/website-per-chat-verwalten">Website per ChatGPT verwalten</Link>
+                    <Link href="/leistungen/ki-integration">KI-Integration</Link>
+                    <Link href="/leistungen/prozessautomatisierung">Prozessautomatisierung</Link>
+                    <Link href="/leistungen/softwareentwicklung">Softwareentwicklung</Link>
+                    <Link href="/leistungen/api-integration">Schnittstellen</Link>
+                    <Link href="/leistungen/mcp-server">MCP-Server</Link>
+                    <Link href="/leistungen/wordpress-chatgpt">WordPress mit ChatGPT</Link>
+                    <Link href="/leistungen/ki-fuer-handwerker">KI für Handwerker</Link>
                 </div>
                 <div className="footer-links">
                     <h4>Branchen</h4>
@@ -48,6 +58,7 @@ export default function Footer() {
                     <Link href="/ueber-uns">Über uns</Link>
                     <Link href="/wissen">Wissen</Link>
                     <Link href="/referenzen">Referenzen</Link>
+                    <Link href="/partner">Partner werden</Link>
                     <Link href="/kontakt">Kontakt</Link>
                     <Link href="/faq">FAQ</Link>
                     <a href="mailto:hallo@webseite.hamburg" data-umami-event="email-click" data-umami-event-location="footer">hallo@webseite.hamburg</a>

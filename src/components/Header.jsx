@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -10,25 +10,92 @@ const PHONE_ICON = (
     </svg>
 );
 
+const MENU = [
+    { label: 'Webdesign', links: [
+        ['/leistungen/webdesign', 'Websites'],
+        ['/leistungen/e-commerce-entwicklung', 'Onlineshops'],
+        ['/leistungen/website-audit', 'Website-Audit'],
+        ['/leistungen', 'Alle Leistungen und Preise'],
+    ] },
+    { label: 'KI & Software', links: [
+        ['/website-per-chat-verwalten', 'Website per ChatGPT'],
+        ['/leistungen/ki-integration', 'KI-Integration'],
+        ['/leistungen/prozessautomatisierung', 'Automatisierung'],
+        ['/leistungen/softwareentwicklung', 'Softwareentwicklung'],
+    ] },
+    { label: 'Marketing', links: [
+        ['/leistungen/seo', 'SEO'],
+        ['/leistungen/ai-seo', 'AI SEO'],
+        ['/leistungen/google-ads', 'Google Ads'],
+    ] },
+    { label: 'Projekte', links: [
+        ['/referenzen', 'Alle Referenzen'],
+        ['/referenzen/angebote-per-sprache', 'Demo: Angebote per Sprache'],
+        ['/referenzen/website-per-chat', 'Pilot: Website per Chat'],
+    ] },
+    { label: 'Über mich', links: [
+        ['/ueber-uns', 'Vadim Shchepin'],
+        ['/wissen', 'Wissen'],
+        ['/partner', 'Partner werden'],
+    ] },
+];
+
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [openGroup, setOpenGroup] = useState(null);
     const [scrolled, setScrolled] = useState(false);
     const location = usePathname();
+    const header = useRef(null);
+    const burger = useRef(null);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    useEffect(() => {
-        setMenuOpen(false);
-    }, [location]);
+    const closeMenu = () => { setMenuOpen(false); setOpenGroup(null); };
+    useEffect(closeMenu, [location]);
 
-    const closeMenu = () => setMenuOpen(false);
+    useEffect(() => {
+        if (openGroup === null && !menuOpen) return undefined;
+        const onKey = (e) => {
+            if (e.key !== 'Escape') return;
+            const button = header.current?.querySelector('.nav-top[aria-expanded="true"]');
+            closeMenu();
+            (menuOpen ? burger.current : button)?.focus();
+        };
+        const onDown = (e) => { if (!header.current?.contains(e.target)) setOpenGroup(null); };
+        document.addEventListener('keydown', onKey);
+        document.addEventListener('pointerdown', onDown);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.removeEventListener('pointerdown', onDown);
+        };
+    }, [openGroup, menuOpen]);
+
+    // Drawer open: keep keyboard focus inside it. Leaving the drawer width closes it.
+    useEffect(() => {
+        if (!menuOpen) return undefined;
+        const behind = document.querySelectorAll('body main, .site-footer, .contact-bubble, .header-vx .logo, .header-phone-mobile');
+        behind.forEach((el) => { el.inert = true; });
+        const wide = window.matchMedia('(min-width: 1081px)');
+        wide.addEventListener('change', closeMenu);
+        return () => {
+            behind.forEach((el) => { el.inert = false; });
+            wide.removeEventListener('change', closeMenu);
+        };
+    }, [menuOpen]);
+
+    // Desktop: hover opens a group, so a mouse click must not close it again.
+    const hover = (e) => e.pointerType === 'mouse' && !menuOpen;
+    const onTop = (e, i) => {
+        const byMouse = e.detail > 0 && !menuOpen && window.matchMedia('(hover: hover)').matches;
+        setOpenGroup(openGroup === i && !byMouse ? null : i);
+    };
 
     return (
-        <header className={`site-header header-vx${scrolled ? ' header-scrolled' : ''}`}>
+        <header ref={header} className={`site-header header-vx${scrolled ? ' header-scrolled' : ''}`}>
             <div className="container header-container">
                 <Link href="/" className="logo" aria-label="webseite.hamburg Startseite">
                     <img src="/logo_blue_transparent.webp" alt="webseite.hamburg Logo" width="100" height="93" />
@@ -39,27 +106,46 @@ export default function Header() {
                 </a>
 
                 <button
+                    ref={burger}
+                    type="button"
                     className={`hamburger${menuOpen ? ' is-active' : ''}`}
-                    onClick={() => setMenuOpen(!menuOpen)}
-                    aria-label="Menu"
+                    onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+                    aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
                     aria-expanded={menuOpen}
+                    aria-controls="main-nav"
                 >
                     <span className="hamburger-line" />
                     <span className="hamburger-line" />
                     <span className="hamburger-line" />
                 </button>
 
-                <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`}>
-                    <Link href="/leistungen" onClick={closeMenu}>Leistungen</Link>
-                    <Link href="/website-per-chat-verwalten" className="nav-feature" onClick={closeMenu} data-umami-event="nav-click" data-umami-event-location="header-chat">Website per Chat</Link>
-                    <Link href="/referenzen" onClick={closeMenu}>Referenzen</Link>
-                    <Link href="/wissen" onClick={closeMenu}>Wissen</Link>
-                    <Link href="/ueber-uns" onClick={closeMenu}>Über uns</Link>
+                <nav id="main-nav" aria-label="Hauptmenü" className={`main-nav${menuOpen ? ' nav-open' : ''}`}>
+                    {MENU.map((g, i) => (
+                        <div
+                            key={g.label}
+                            className={`nav-group${openGroup === i ? ' is-open' : ''}`}
+                            onPointerEnter={(e) => hover(e) && setOpenGroup(i)}
+                            onPointerLeave={(e) => hover(e) && setOpenGroup(null)}
+                            onBlur={(e) => { if (!menuOpen && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpenGroup((o) => (o === i ? null : o)); }}
+                        >
+                            <button type="button" className="nav-top" aria-expanded={openGroup === i} aria-controls={`nav-${i}`} onClick={(e) => onTop(e, i)}>
+                                {g.label}
+                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3" /></svg>
+                            </button>
+                            <div id={`nav-${i}`} className="nav-panel">
+                                <div>
+                                    {g.links.map(([href, label]) => (
+                                        <Link key={href} href={href} onClick={closeMenu} aria-current={location === href ? 'page' : undefined} data-umami-event="nav-click" data-umami-event-target={href}>{label}</Link>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
                     <a href="tel:+4917632194754" className="header-phone" data-umami-event="phone-call" data-umami-event-location="header">
                         {PHONE_ICON}
                         0176 321 94 754
                     </a>
-                    <Link href="/kontakt" className="button button-sm" onClick={closeMenu} data-umami-event="cta-click" data-umami-event-location="header">Kontakt</Link>
+                    <Link href="/kontakt" className="button button-sm" onClick={closeMenu} data-umami-event="cta-click" data-umami-event-location="header">Projekt anfragen</Link>
                 </nav>
             </div>
 

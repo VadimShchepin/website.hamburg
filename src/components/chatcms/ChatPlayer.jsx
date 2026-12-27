@@ -36,7 +36,7 @@ export function Actions() {
     );
 }
 
-export default function ChatPlayer({ brand = 'chatgpt', script, active, reduced, onStage, title, sidebar = true, hold = 4500, onDone, loop = true, placeholder }) {
+export default function ChatPlayer({ brand = 'chatgpt', script, active, reduced, onStage, title, sidebar = true, hold = 4500, onDone, loop = true, placeholder, connector = 'webseite.hamburg' }) {
     const [msgs, setMsgs] = useState([]);
     const [text, setText] = useState('');
     const [busy, setBusy] = useState(false);
@@ -134,10 +134,10 @@ export default function ChatPlayer({ brand = 'chatgpt', script, active, reduced,
                         {msgs.map((m) => {
                             if (m.kind === 'u') return <div key={m.id} className="cg-u cc-in">{m.text}</div>;
                             if (m.kind === 'perm') {
-                                if (m.gone) return <div key={m.id} className="cg-tool cc-in">webseite.hamburg verwendet</div>;
+                                if (m.gone) return <div key={m.id} className="cg-tool cc-in">{connector} verwendet</div>;
                                 return (
                                     <div key={m.id} className="cg-perm cc-in">
-                                        <div className="cg-perm-site"><img src="/logo_blue_transparent.webp" alt="" width="18" height="18" /> webseite.hamburg</div>
+                                        <div className="cg-perm-site"><img src="/logo_blue_transparent.webp" alt="" width="18" height="18" /> {connector}</div>
                                         <div className="cg-perm-q">{m.q}</div>
                                         <p>{m.text}</p>
                                         <div className="cg-perm-btns">

@@ -1,16 +1,16 @@
 import ContactPageClient from '../../src/components/ContactPageClient';
 
 export const metadata = {
-    title: 'Kontakt: Website-Analyse anfragen | webseite.hamburg',
-    description: 'Rufen Sie an unter 0176 321 94 754 oder schreiben Sie mir. Antwort innerhalb von 24 Stunden mit einer ersten Einschätzung zu Ihrer Website.',
+    title: 'Kontakt: Projekt anfragen | webseite.hamburg',
+    description: 'Rufen Sie an unter 0176 321 94 754 oder schreiben Sie mir. Website, Software oder KI: Antwort innerhalb von 24 Stunden mit einer ersten Einschätzung.',
     alternates: {
         canonical: 'https://webseite.hamburg/kontakt',
     },
     openGraph: {
         siteName: 'webseite.hamburg',
         locale: 'de_DE',
-        title: 'Kontakt: Website-Analyse anfragen | webseite.hamburg',
-        description: 'Kostenlose Website-Analyse anfordern. Ich melde mich innerhalb von 24 Stunden mit einer ersten Einschätzung.',
+        title: 'Kontakt: Projekt anfragen | webseite.hamburg',
+        description: 'Website, Onlineshop, Software oder KI-Integration anfragen. Antwort innerhalb von 24 Stunden.',
         url: 'https://webseite.hamburg/kontakt',
         type: 'website',
     },
@@ -21,7 +21,7 @@ export default function ContactPage() {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
         name: 'Kontakt: webseite.hamburg',
-        description: 'Kostenlose Website-Analyse anfordern. Kontaktformular, Telefon und E-Mail.',
+        description: 'Projekt anfragen: Kontaktformular, Telefon und E-Mail.',
         url: 'https://webseite.hamburg/kontakt',
         mainEntity: {
             '@type': 'ProfessionalService',

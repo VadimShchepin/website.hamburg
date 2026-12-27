@@ -35,10 +35,16 @@ const groups = [
         items: pick(['blitz', 'kinderalbum', 'glsommer', 'dybeauty']),
     },
     {
+        id: 'software',
+        title: 'Software und KI',
+        text: 'Eigene Anwendungen und Websites, die sich per Chat pflegen lassen.',
+        items: pick(['glapp', 'solovei']),
+    },
+    {
         id: 'websites',
         title: 'Websites',
         text: 'Websites für Kanzleien, Dienstleister und Selbstständige, alle live.',
-        items: pick(['hejzel', 'arina', 'lina', 'solovei', 'gluecksmomente', 'aiseo']),
+        items: pick(['hejzel', 'arina', 'lina', 'gluecksmomente', 'aiseo']),
     },
     {
         id: 'studien',
@@ -123,9 +129,9 @@ export default function ReferenzenPage() {
                             <div className="rf-grid">
                                 {g.items.map((p) => <Tile key={p.key} p={p} />)}
                             </div>
-                            {g.id === 'studien' && (
+                            {g.id === 'software' && (
                                 <p className="rf-more">
-                                    Ohne Vorschau: <Link href="/referenzen/pest-control-saas" className="cc-link" data-umami-event="referenzen-project" data-umami-event-client="Pest Control SaaS">Pest Control SaaS</Link>, eine Software für Schädlingsbekämpfer mit Offline-App für Techniker. Sie läuft nicht öffentlich, die Case Study beschreibt den Aufbau.
+                                    Ohne Vorschau: <Link href="/referenzen/pest-control-saas" className="cc-link" data-umami-event="referenzen-project" data-umami-event-client="Pest Control SaaS">Pest Control SaaS</Link>, eine Software für Schädlingsbekämpfer mit Offline-App für Techniker. Sie läuft nicht öffentlich, die Case Study beschreibt den Aufbau. Ebenfalls ohne öffentliche Vorschau: der <Link href="/referenzen/website-per-chat" className="cc-link" data-umami-event="referenzen-project" data-umami-event-client="Fahrschule">Pilot mit einer Fahrschule</Link>, deren neue Kursseiten im Chat entstanden sind.
                                 </p>
                             )}
                         </div>

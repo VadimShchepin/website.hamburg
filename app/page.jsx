@@ -1,4 +1,5 @@
 import '../src/styles/chatcms.css';
+import '../src/styles/software.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Geist } from 'next/font/google';
@@ -23,7 +24,7 @@ const reviews = [
 
 // Selected work for the horizontal gallery (data in src/data/work.js, shared with /referenzen).
 // Hejzel sits in the hero. Numbers live in the case studies, not here.
-const work = pick(['blitz', 'lina', 'glsommer', 'kinderalbum', 'dybeauty', 'aiseo', 'arina', 'vitrine', 'fleetwind']);
+const work = pick(['glapp', 'kinderalbum', 'blitz', 'lina', 'glsommer', 'dybeauty', 'aiseo', 'arina', 'vitrine', 'fleetwind']);
 
 const I = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const icons = {
@@ -31,35 +32,39 @@ const icons = {
     seo: <svg width="30" height="30" viewBox="0 0 24 24" {...I} aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2M8.5 12.5l2-2 1.5 1.5 2-2.5" /></svg>,
     ai: <svg width="30" height="30" viewBox="0 0 24 24" {...I} aria-hidden="true"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-4 3v-3H5a2 2 0 01-2-2V7a2 2 0 012-2z" /><path d="M9 10h6M9 13h3" /></svg>,
     ads: <svg width="30" height="30" viewBox="0 0 24 24" {...I} aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2" /></svg>,
+    code: <svg width="30" height="30" viewBox="0 0 24 24" {...I} aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>,
     chat: <svg width="30" height="30" viewBox="0 0 24 24" {...I} aria-hidden="true"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H10l-5 4v-4a2 2 0 01-1-2V6z" /><path d="M8 9l2 2-2 2M12 13h4" /></svg>,
 };
 
 // Prices follow the canonical price list (/leistungen).
-const services = [
-    { title: 'Webdesign', desc: 'Schnelle Websites, die aus Besuchern Anfragen machen.', price: 'ab 1.500 €', href: '/leistungen/webdesign', icon: 'web' },
+const directions = [
+    { title: 'Websites und Onlineshops', desc: 'Neue Website, Relaunch oder Shop, individuell entwickelt und für Google vorbereitet.', price: 'Website ab 1.500 €', href: '/leistungen/webdesign', icon: 'web' },
+    { title: 'KI-Integration und Automatisierung', desc: 'ChatGPT oder Claude mit Website, Shop und Software verbinden. Wiederkehrende Aufgaben laufen automatisch, Sie geben frei.', price: 'Website-Anbindung ab 990 €', href: '/leistungen/ki-integration', icon: 'chat' },
+    { title: 'Individuelle Software', desc: 'Web-Apps, Buchungssysteme und interne Werkzeuge für Abläufe, die keine fertige Software abdeckt.', price: 'Festpreis nach Ersteinschätzung', href: '/leistungen/softwareentwicklung', icon: 'code' },
+];
+const marketing = [
     { title: 'SEO', desc: 'Bei Google gefunden werden, wenn Kunden in Hamburg suchen.', price: 'ab 1.000 € im Monat', href: '/leistungen/seo', icon: 'seo' },
     { title: 'AI SEO', desc: 'Empfohlen werden, wenn Kunden ChatGPT, Perplexity oder Gemini fragen.', price: 'Sprint ab 1.500 €', href: '/leistungen/ai-seo', icon: 'ai' },
-    { title: 'Google Ads', desc: 'Anfragen ab dem ersten Tag, mit Kampagnen, deren Ergebnis Sie sehen.', price: 'Setup ab 700 €', href: '/leistungen/google-ads', icon: 'ads' },
-    { title: 'Website per Chat', desc: 'Ihre Website in ChatGPT oder Claude ändern, mit Vorschau und Freigabe.', price: 'ab 990 €, einmalig', href: '/website-per-chat-verwalten', icon: 'chat' },
+    { title: 'Google Ads', desc: 'Anzeigen für Menschen, die gerade suchen. Sie sehen, was eine Anfrage kostet.', price: 'Setup ab 700 €', href: '/leistungen/google-ads', icon: 'ads' },
 ];
 
 const faqItems = [
     { q: 'Was kostet eine professionelle Website?', a: 'Eine Website kostet bei mir ab 1.500 Euro (Website-Start), eine individuell gestaltete Conversion Landingpage ab 2.900 Euro, eine mehrseitige Unternehmenswebsite ab 4.500 Euro. Den finalen Festpreis erhalten Sie nach dem kostenlosen Erstgespräch schriftlich und ohne versteckte Kosten.' },
     { q: 'Wie lange dauert die Erstellung einer Website?', a: 'Der Website-Start ist in 2 bis 5 Arbeitstagen online, eine individuell gestaltete Landingpage in 2 bis 3 Wochen, eine mehrseitige Website in 4 bis 6 Wochen. Abhängig von Umfang und Ihrem Feedback-Tempo.' },
-    { q: 'Was passiert in der kostenlosen Website-Analyse?', a: 'Ich prüfe Ladezeit, SEO, Struktur und Conversion-Potenzial Ihrer Website und schicke Ihnen innerhalb von 2 bis 3 Werktagen einen Bericht mit priorisierten Empfehlungen. Auf Wunsch besprechen wir ihn in 30 Minuten. Unverbindlich und ohne Verkaufsdruck.' },
+    { q: 'Was kosten KI-Integration und individuelle Software?', a: 'Die Anbindung einer bestehenden Website an ChatGPT oder Claude beginnt bei 990 Euro einmalig. Für einzelne Abläufe und eigene Software erhalten Sie nach einer kostenlosen Ersteinschätzung einen Festpreis. Integrationen über mehrere Unternehmenssysteme beginnen bei 20.000 Euro.' },
     { q: 'Wie schnell sehe ich SEO-Ergebnisse?', a: 'Erste messbare Verbesserungen typischerweise nach 4 bis 8 Wochen. Volle Wirkung nach 3 bis 6 Monaten. Sie erhalten monatliche Reports mit echten Zahlen.' },
     { q: 'Gibt es lange Vertragslaufzeiten?', a: 'Nur bei SEO. Websites sind Festpreisprojekte. Die SEO-Betreuung hat eine Mindestlaufzeit von 3 Monaten und ist danach monatlich kündbar, die Google-Ads-Betreuung ist von Anfang an monatlich kündbar. Ihre Daten, Zugänge und Ihre Website gehören Ihnen.' },
 ];
 
 export const metadata = {
-    title: 'Webdesign Hamburg, SEO & Google Ads | webseite.hamburg',
-    description: 'Webdesign in Hamburg direkt vom Entwickler: schnelle Websites ab 1.500 € Festpreis, dazu SEO und Google Ads aus einer Hand. 5,0 Sterne bei Google.',
+    title: 'Webdesign Hamburg, Software & KI | webseite.hamburg',
+    description: 'Webdesign in Hamburg direkt vom Entwickler: Websites ab 1.500 €, KI-Integration und individuelle Software für Ihre Abläufe. 5,0 Sterne bei Google.',
     alternates: { canonical: 'https://webseite.hamburg' },
     openGraph: {
         siteName: 'webseite.hamburg',
         locale: 'de_DE',
-        title: 'Webdesign Hamburg, SEO & Google Ads | webseite.hamburg',
-        description: 'Professionelles Webdesign, SEO und Google Ads für lokale Unternehmen in Hamburg. Datenbasiert, transparent, ergebnisorientiert.',
+        title: 'Webdesign Hamburg, Software & KI | webseite.hamburg',
+        description: 'Webdesign, Softwareentwicklung und KI-Integration für Unternehmen in Hamburg, dazu SEO und Google Ads. Direkt vom Entwickler.',
         url: 'https://webseite.hamburg',
         type: 'website',
     },
@@ -74,6 +79,17 @@ function Stars() {
                 </svg>
             ))}
         </span>
+    );
+}
+
+function ServiceCard({ s }) {
+    return (
+        <Link href={s.href} className="hp-service" data-umami-event="home-service" data-umami-event-service={s.title}>
+            <span className="hp-ico">{icons[s.icon]}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span className="hp-price">{s.price}</span>
+        </Link>
     );
 }
 
@@ -94,8 +110,8 @@ export default function HomePage() {
             'https://www.instagram.com/aiseo.hamburg/',
             'https://www.tiktok.com/@aiseo.hamburg/',
         ],
-        serviceType: ['Webdesign', 'SEO', 'AI SEO', 'Google Ads'],
-        description: 'Professionelles Webdesign, SEO und Google Ads für lokale Unternehmen in Hamburg. Datenbasiert, transparent, ergebnisorientiert.',
+        serviceType: ['Webdesign', 'Softwareentwicklung', 'KI-Integration', 'Prozessautomatisierung', 'SEO', 'AI SEO', 'Google Ads'],
+        description: 'Webdesign, Softwareentwicklung und KI-Integration für Unternehmen in Hamburg, dazu SEO und Google Ads. Direkt vom Entwickler.',
     };
     const breadcrumbJsonLd = {
         '@context': 'https://schema.org',
@@ -112,8 +128,8 @@ export default function HomePage() {
                 <section className="hp-hero">
                     <div className="hp-hero-grid">
                         <div className="hp-hero-copy">
-                            <h1>Webdesign in Hamburg, das Anfragen bringt.</h1>
-                            <p className="cc-lead">Webseiten, die erste Positionen bei Google besetzen und echte Kunden bringen. Direkter Ansprechpartner, vom ersten Entwurf bis zur laufenden Betreuung.</p>
+                            <h1>Webdesign, Software&shy;entwicklung und <span className="sw-nb">KI-Integration</span> aus Hamburg</h1>
+                            <p className="cc-lead">Ihre Website bringt Kunden mit Ihrem Betrieb in Kontakt. Für die Arbeit dahinter entwickle ich passende Software und verbinde Ihre bestehenden Systeme mit KI. Sie arbeiten direkt mit mir, vom ersten Gespräch bis zur Betreuung.</p>
                             <div className="cc-hero-cta">
                                 <Link href="/kontakt" className="vx-btn vx-btn-dark" data-umami-event="cta-click" data-umami-event-location="hero">Projekt anfragen <ArrowIcon /></Link>
                                 <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className="hp-rating" data-umami-event="hero-google-rating">
@@ -164,18 +180,10 @@ export default function HomePage() {
                     <div className="container">
                         <div className="cc-head">
                             <h2>Leistungen und Preise</h2>
-                            <p>Website, Google, KI-Suche und Anzeigen aus einer Hand. Eine Website ist der Anfang, danach messe ich Anfragen und schärfe nach, auf Wunsch dauerhaft.</p>
+                            <p>Drei Schwerpunkte, dazu Marketing, damit neue Kunden Sie finden.</p>
                         </div>
-                        <div className="hp-services">
-                            {services.map((s) => (
-                                <Link key={s.title} href={s.href} className="hp-service" data-umami-event="home-service" data-umami-event-service={s.title}>
-                                    <span className="hp-ico">{icons[s.icon]}</span>
-                                    <h3>{s.title}</h3>
-                                    <p>{s.desc}</p>
-                                    <span className="hp-price">{s.price}</span>
-                                </Link>
-                            ))}
-                        </div>
+                        <div className="hp-main">{directions.map((d) => <ServiceCard key={d.title} s={d} />)}</div>
+                        <div className="hp-services hp-marketing">{marketing.map((m) => <ServiceCard key={m.title} s={m} />)}</div>
                         <p className="cc-fine"><Link href="/leistungen" className="cc-link">Alle Leistungen und Preise</Link></p>
                     </div>
                 </section>

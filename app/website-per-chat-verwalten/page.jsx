@@ -1,4 +1,5 @@
 import '../../src/styles/chatcms.css';
+import '../../src/styles/software.css';
 import Link from 'next/link';
 import Breadcrumbs from '../../src/components/Breadcrumbs';
 import FaqPanel from '../../src/components/chatcms/FaqPanel';
@@ -6,7 +7,7 @@ import { Fraunces, Geist } from 'next/font/google';
 import SiteBuilder from '../../src/components/chatcms/SiteBuilder';
 import ConnectBlock from '../../src/components/chatcms/ConnectBlock';
 import TaskCheck from '../../src/components/chatcms/TaskCheck';
-import { ArrowIcon, Logo } from '../../src/components/chatcms/Icons';
+import { ArrowIcon, CheckIcon, Logo } from '../../src/components/chatcms/Icons';
 import { BUSINESS } from '../../src/lib/schema';
 
 const serif = Fraunces({ subsets: ['latin'], axes: ['SOFT', 'opsz'], variable: '--cp-serif', display: 'swap' });
@@ -73,6 +74,36 @@ export default function WebsitePerChatPage() {
             <section className="cc-sec">
                 <div className="container">
                     <div className="cc-head">
+                        <h2>Vorhandene oder neue Website</h2>
+                    </div>
+                    <div className="sw-paths">
+                        <div className="sw-path">
+                            <h3>Ich habe bereits eine Website</h3>
+                            <p className="lp-price">Anbindung ab 990 €, einmalig</p>
+                            <p>Ihr vorhandenes System bleibt. Im Preis enthalten:</p>
+                            <ul className="cc-ticks">
+                                {['Prüfung von System und Schnittstellen', 'Verbindung mit ChatGPT oder Claude', 'Rechte, Vorschau und Freigabe', 'Einweisung an einer echten Seite'].map((t) => <li key={t}><CheckIcon /> {t}</li>)}
+                            </ul>
+                            <p>Umfangreiche Umbauten, Hosting und der Tarif für den Assistenten kommen hinzu.</p>
+                            <Link href="#check" className="vx-btn vx-btn-dark" data-umami-event="cp-path" data-umami-event-path="bestand">Website prüfen <ArrowIcon /></Link>
+                        </div>
+                        <div className="sw-path">
+                            <h3>Ich brauche eine neue Website</h3>
+                            <p className="lp-price">ab 5.000 €, einmalig</p>
+                            <p>Website und Verwaltung entstehen zusammen. Im Preis enthalten:</p>
+                            <ul className="cc-ticks">
+                                {['Design, Texte und SEO-Grundlage', 'Eigenes System mit Vorschau und Freigabe', 'Frühere Fassungen zum Zurückholen', 'Anbindung Ihres Assistenten'].map((t) => <li key={t}><CheckIcon /> {t}</li>)}
+                            </ul>
+                            <p>Wie Seiten auf diesem Weg entstehen, zeigt der <Link href="/referenzen/website-per-chat" className="cc-link">Pilot mit einer Fahrschule</Link>.</p>
+                            <Link href="/kontakt?thema=website-neu&pflege=chat" className="vx-btn vx-btn-dark" data-umami-event="cp-path" data-umami-event-path="neu">Projekt besprechen <ArrowIcon /></Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="cc-sec">
+                <div className="container">
+                    <div className="cc-head">
                         <h2>Schon jetzt anbindbar</h2>
                         <p>Diese Systeme verbinde ich mit ChatGPT und Claude. Eigene Websites und Branchenprogramme sind über deren Schnittstelle ebenfalls möglich.</p>
                     </div>
@@ -105,9 +136,9 @@ export default function WebsitePerChatPage() {
                 <div className="container">
                     <div className="cc-head">
                         <h2>Kann das <u>Ihre</u> Website? <span style={{ whiteSpace: "nowrap" }}>Sofort-Check</span></h2>
-                        <p>Adresse eintragen, das System wird erkannt, dann wählen Sie Ihre Aufgaben.</p>
+                        <p>Tragen Sie die Adresse ein. Das System wird erkannt, wenn die Website es preisgibt, danach wählen Sie Ihre Aufgaben.</p>
                     </div>
-                    <TaskCheck />
+                    <TaskCheck autoFocus={false} />
                 </div>
             </section>
 

@@ -2,7 +2,7 @@
 // Keep facts here short and point to llms-full.txt for the rest: that file is maintained anyway.
 
 export const SITE_CONTEXT = `
-SITE: webseite.hamburg, the one-person agency of Vadim Shchepin (web developer, Hamburg). Webdesign, SEO, AI SEO, Google Ads and e-commerce for local businesses, mostly craftsmen, service providers and small companies in Hamburg.
+SITE: webseite.hamburg, the one-person agency of Vadim Shchepin (web developer, Hamburg). Webdesign, custom software, AI integration (ChatGPT/Claude), SEO, AI SEO, Google Ads and e-commerce for local businesses, mostly craftsmen, service providers and small companies in Hamburg.
 Facts and prices are NOT yours to invent. Read https://webseite.hamburg/llms-full.txt (services, prices, process, cases) and use only what stands there or what the user tells you in this chat. When a number or claim has no source, leave it out or ask.
 
 VOICE

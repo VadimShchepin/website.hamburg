@@ -129,6 +129,48 @@ export default async function sitemap() {
             changeFrequency: 'monthly',
             priority: 0.8,
         },
+        {
+            url: `${SITE_URL}/leistungen/ki-integration`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${SITE_URL}/leistungen/softwareentwicklung`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${SITE_URL}/leistungen/prozessautomatisierung`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${SITE_URL}/leistungen/api-integration`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${SITE_URL}/leistungen/mcp-server`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${SITE_URL}/leistungen/wordpress-chatgpt`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${SITE_URL}/leistungen/ki-fuer-handwerker`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
         // Referenzen
         {
             url: `${SITE_URL}/referenzen`,
@@ -192,6 +234,18 @@ export default async function sitemap() {
         },
         {
             url: `${SITE_URL}/referenzen/glucksmomente-events`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        },
+        {
+            url: `${SITE_URL}/referenzen/angebote-per-sprache`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        },
+        {
+            url: `${SITE_URL}/referenzen/website-per-chat`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
             priority: 0.7,
@@ -360,6 +414,12 @@ export default async function sitemap() {
             priority: 0.7,
         },
         // Sonstige
+        {
+            url: `${SITE_URL}/partner`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.5,
+        },
         {
             url: `${SITE_URL}/website-check`,
             lastModified: new Date(),

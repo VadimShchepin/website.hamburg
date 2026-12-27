@@ -145,6 +145,11 @@ Maximum five. Each answer starts with the answer, then the condition. No questio
 
 - Open question: whether Fraunces and Geist replace Archivo site-wide. Decide on the start page first, then migrate section by section.
 
+## Software and AI pages (since 12/2026)
+- Frame: `PageShell.jsx` (hero, sections, FAQ, project form) with `software.css`. One proof per page: demo, tool list, calculator, screenshots. No proof, no page.
+- Every enquiry goes through `ProjectForm.jsx`; topics live in `src/lib/contactTopics.js`. Preselect with `/kontakt?thema=<key>`.
+- Say what is live, a demo or an example. GL Sommer app: demo with sample data until the pilot has numbers. Never use screenshots with real customers.
+
 ## 8. Known gaps
 - `/chatgpt-statt-cms` still uses the earlier `.cc` look with Archivo headings. Migrate it to `cp` fonts and the same blocks.
 - The video slot (`VideoSlot`) is unused until a real recording exists.

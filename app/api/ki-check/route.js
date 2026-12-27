@@ -147,7 +147,7 @@ export async function POST(request) {
     const row = (k, v) => `<tr><td style="padding:8px 12px;font-weight:bold;border-bottom:1px solid #eee;">${k}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${v}</td></tr>`;
     try {
         const resend = new Resend(process.env.RESEND_API_KEY);
-        await resend.emails.send({
+        const { error } = await resend.emails.send({
             from: 'webseite.hamburg KI-Check <hallo@webseite.hamburg>',
             to,
             replyTo: email,
@@ -156,6 +156,7 @@ export async function POST(request) {
                 ${row('Website', esc(website))}${row('Erkanntes System', esc(b.cms || 'nicht erkannt'))}${row('Assistent', esc(b.llm))}
                 ${row('Aufgaben', esc(tasks).replace(/\n/g, '<br>'))}${row('E-Mail', esc(email))}${row('Telefon', esc(b.phone || '-'))}</table>`,
         });
+        if (error) throw new Error(`${error.name}: ${error.message}`);
         return NextResponse.json({ success: true });
     } catch (e) {
         console.error('ki-check resend error', e);

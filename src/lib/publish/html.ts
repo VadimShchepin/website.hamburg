@@ -12,7 +12,7 @@ export const CATEGORIES = ["WEBDESIGN", "SEO", "AI SEO", "GOOGLE ADS", "RECHT", 
 // Top-level routes of the hand-built site plus the connector's own paths.
 const RESERVED = new Set([
   "api", "oauth", "well-known", "datenschutz", "faq", "impressum", "kontakt", "leistungen", "marketing-hub", "redesign",
-  "referenzen", "ueber-uns", "website-check", "wissen", "tools", "vorschau", "medien", "sitemap", "robots", "llms",
+  "referenzen", "ueber-uns", "partner", "website-per-chat-verwalten", "chatgpt-statt-cms", "website-check", "wissen", "tools", "vorschau", "medien", "sitemap", "robots", "llms",
   "llms-full", "humans", "favicon", "icon", "apple-icon", "opengraph-image", "preise", "assets", "admin", "new", "neu",
   "_next", "static",
 ]);

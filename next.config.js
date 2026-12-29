@@ -37,6 +37,16 @@ const nextConfig = {
     },
     async rewrites() {
         return [
+            // Client year review, hosted in its own Vercel project so the content stays out of this public repo.
+            // noindex comes from that project's headers and the page itself.
+            {
+                source: '/blitz-2026',
+                destination: 'https://blitz-jahr-2026.vercel.app/blitz-2026',
+            },
+            {
+                source: '/blitz-2026/:path+',
+                destination: 'https://blitz-jahr-2026.vercel.app/blitz-2026/:path+',
+            },
             // Serve static redesign mockup bundles from public/redesign/<slug>/
             {
                 source: '/redesign/:slug',

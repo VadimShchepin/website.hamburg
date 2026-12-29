@@ -707,3 +707,31 @@ body .hp.cp.vx .rf-hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.4rem); line-heigh
     .vx-cta .vx-actions { justify-content: center; }
 }
 @media (max-width: 768px) { .lp-overview .hp-service:last-child:nth-child(even) { grid-column: auto; } }
+
+/* Phones: answer directly under its question (order set in FaqPanel and RequestTabs) */
+@media (max-width: 900px) {
+    .cp-faq, .rt { overflow-anchor: none; gap: .4rem; grid-template-columns: minmax(0, 1fr); }
+    .cp-faq .cp-faq-list, .rt .cp-faq-list { display: contents; }
+    .cp-faq .cp-faq-panel, .rt .rt-panel { min-height: 0; padding: 1.2rem 1.1rem; margin-bottom: .4rem; }
+    .cp-faq .cp-faq-panel h3 { display: none; }
+}
+/* the sample website inside the demo behaves like a phone page */
+.sb-prices li { gap: 12px; }
+.sb-prices b { white-space: nowrap; }
+@media (max-width: 640px) {
+    .sb-links { display: none; }
+    .sb-logo, .sb-nav b { white-space: nowrap; }
+    .sb-page { padding: 1.2rem 1.1rem 1rem; }
+    .sb-prices li { padding: .65rem 0; font-size: .88rem; }
+    .sb-cards { grid-template-columns: minmax(0, 1fr); gap: .4rem; margin-top: 1rem; }
+    .sb-cards div { padding: .5rem .8rem; }
+    .sb-cards span, .sb-strip { display: none; }
+    .sb-nav { padding: .7rem .9rem; gap: .6rem; }
+    .sb-nav b { padding: .4rem .75rem; }
+    .cc-browser { height: 540px; }
+}
+/* the consent banner waits while the phone menu is open */
+body:has(.main-nav.nav-open) .cookie-banner { display: none; }
+/* `order` is animatable: with reduced motion the global 0.01ms transition would move the panel one frame late */
+.rt .rt-panel { transition: none !important; }
+@media (max-width: 380px) { .sb-prices li { font-size: .82rem; } .sb-page { padding-inline: .9rem; } }

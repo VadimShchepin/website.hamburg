@@ -21,7 +21,7 @@ function Detect({ check, onNext }) {
         return (
             <div className="cp-detect-idle">
                 <div className="cp-scan is-idle" aria-hidden="true"><i /><i /><i /></div>
-                <p>Tragen Sie links Ihre Adresse ein. Ich erkenne das System sofort.</p>
+                <p>Tragen Sie Ihre Adresse ein. Ich erkenne das System sofort.</p>
             </div>
         );
     }

@@ -128,8 +128,8 @@ export default function HomePage() {
                 <section className="hp-hero">
                     <div className="hp-hero-grid">
                         <div className="hp-hero-copy">
-                            <h1>Webdesign, Software&shy;entwicklung und <span className="sw-nb">KI-Integration</span> aus Hamburg</h1>
-                            <p className="cc-lead">Ihre Website bringt Kunden mit Ihrem Betrieb in Kontakt. Für die Arbeit dahinter entwickle ich passende Software und verbinde Ihre bestehenden Systeme mit KI. Sie arbeiten direkt mit mir, vom ersten Gespräch bis zur Betreuung.</p>
+                            <h1>Webdesign, Software und <span className="sw-nb">KI-Integration</span> aus Hamburg</h1>
+                            <p className="cc-lead">Ich entwickle Websites und Software für Unternehmen und verbinde bestehende Systeme mit KI. Von der Planung bis zur Betreuung arbeiten Sie direkt mit mir.</p>
                             <div className="cc-hero-cta">
                                 <Link href="/kontakt" className="vx-btn vx-btn-dark" data-umami-event="cta-click" data-umami-event-location="hero">Projekt anfragen <ArrowIcon /></Link>
                                 <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className="hp-rating" data-umami-event="hero-google-rating">
@@ -177,6 +177,17 @@ export default function HomePage() {
                 </section>
 
                 <section className="cc-sec">
+                    <div className="container hp-founder">
+                        <Image src="/referenzen/vadim-shchepin-quadrat.webp" alt="Vadim Shchepin" width={640} height={640} sizes="200px" />
+                        <div>
+                            <h2>Direkt mit dem Entwickler</h2>
+                            <p>Analyse, Code und Betreuung liegen bei mir, Sie haben einen festen Ansprechpartner. Braucht ein Projekt zusätzliche Expertise, etwa bei Design, Text oder Fotografie, hole ich geprüfte Spezialisten dazu. Der Schwerpunkt liegt auf Hamburg und dem Umland, Projekte in ganz Deutschland setze ich remote um.</p>
+                            <p className="cc-fine"><strong>Vadim Shchepin</strong>, Webentwickler aus Hamburg, 10+ Jahre Erfahrung</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="cc-sec">
                     <div className="container">
                         <div className="cc-head">
                             <h2>Leistungen und Preise</h2>
@@ -216,17 +227,6 @@ export default function HomePage() {
                         <div className="cc-hero-cta hp-chat-cta">
                             <Link href="/website-per-chat-verwalten" className="vx-btn vx-btn-dark" data-umami-event="home-chat-cta">Sofort-Check für Ihre Website <ArrowIcon /></Link>
                             <span>Kostenlos und unverbindlich</span>
-                        </div>
-                    </div>
-                </section>
-
-                <section className="cc-sec">
-                    <div className="container hp-founder">
-                        <Image src="/referenzen/vadim-shchepin-quadrat.webp" alt="Vadim Shchepin" width={640} height={640} sizes="200px" />
-                        <div>
-                            <h2>Direkt mit dem Entwickler</h2>
-                            <p>Analyse, Code und Betreuung liegen bei mir, Sie haben einen festen Ansprechpartner. Braucht ein Projekt zusätzliche Expertise, etwa bei Design, Text oder Fotografie, hole ich geprüfte Spezialisten dazu. Der Schwerpunkt liegt auf Hamburg und dem Umland, Projekte in ganz Deutschland setze ich remote um.</p>
-                            <p className="cc-fine"><strong>Vadim Shchepin</strong>, Webentwickler aus Hamburg, 10+ Jahre Erfahrung</p>
                         </div>
                     </div>
                 </section>

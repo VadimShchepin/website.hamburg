@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import useKeepInView from './useKeepInView';
 
 export default function FaqPanel({ items }) {
     const [i, setI] = useState(0);
+    const keep = useKeepInView(i);
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -14,12 +16,12 @@ export default function FaqPanel({ items }) {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <div className="cp-faq-list" role="tablist" aria-orientation="vertical">
                 {items.map((x, n) => (
-                    <button key={x.q} type="button" role="tab" aria-selected={n === i} className={n === i ? 'is-on' : ''} onClick={() => setI(n)}>
+                    <button key={x.q} type="button" role="tab" aria-selected={n === i} className={n === i ? 'is-on' : ''} style={{ order: n * 2 }} onClick={(e) => { if (n !== i) keep(e); setI(n); }}>
                         {x.q}
                     </button>
                 ))}
             </div>
-            <div className="cp-faq-panel" role="tabpanel" key={i}>
+            <div className="cp-faq-panel" style={{ order: i * 2 + 1 }} role="tabpanel" key={i}>
                 <h3>{items[i].q}</h3>
                 <p>{items[i].a}</p>
             </div>

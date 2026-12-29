@@ -37,8 +37,8 @@ const nextConfig = {
     },
     async rewrites() {
         return [
-            // Client year review, hosted in its own Vercel project so the content stays out of this public repo.
-            // noindex comes from that project's headers and the page itself.
+            // Client year reviews, each hosted in its own Vercel project so the content stays out of this public repo.
+            // noindex comes from those projects' headers and the page itself.
             {
                 source: '/blitz-2026',
                 destination: 'https://blitz-jahr-2026.vercel.app/blitz-2026',
@@ -46,6 +46,22 @@ const nextConfig = {
             {
                 source: '/blitz-2026/:path+',
                 destination: 'https://blitz-jahr-2026.vercel.app/blitz-2026/:path+',
+            },
+            {
+                source: '/gl-sommer-2026',
+                destination: 'https://gl-sommer-jahr-2026.vercel.app/gl-sommer-2026',
+            },
+            {
+                source: '/gl-sommer-2026/:path+',
+                destination: 'https://gl-sommer-jahr-2026.vercel.app/gl-sommer-2026/:path+',
+            },
+            {
+                source: '/dybeauty-2026',
+                destination: 'https://dybeauty-jahr-2026.vercel.app/dybeauty-2026',
+            },
+            {
+                source: '/dybeauty-2026/:path+',
+                destination: 'https://dybeauty-jahr-2026.vercel.app/dybeauty-2026/:path+',
             },
             // Serve static redesign mockup bundles from public/redesign/<slug>/
             {

@@ -48,7 +48,7 @@
 .hl .hl-btn-line:hover { background: #f4f4f4; }
 .hl .vx-btn:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
 @media (min-width: 1001px) {
-  body .subpage-hero-split:has(> .hl) .subpage-title { font-size: clamp(2.1rem, 3.3vw, 3.1rem); hyphens: auto; overflow-wrap: break-word; }
+  body .subpage-hero-split:has(> .hl) .subpage-title { font-size: clamp(2.1rem, 3.3vw, 3.1rem); hyphens: auto; hyphenate-limit-chars: 16 7 7; overflow-wrap: break-word; }
 }
 @media (max-width: 480px) {
   .hl-opt { gap: .5rem; padding: .6rem .8rem; }

@@ -151,8 +151,22 @@ h3, h4 {
   padding: 0 24px;
 }
 
+.header-vx .logo {
+  position: relative;
+}
+
 .header-vx .logo img {
   height: 44px;
+}
+
+/* Seasonal hat between the bull's horns, see SantaHat.jsx */
+.header-vx .santa-hat {
+  position: absolute;
+  left: 27px;
+  top: -5.5px;
+  width: 15px;
+  transform: rotate(4deg);
+  pointer-events: none;
 }
 
 .header-vx .main-nav {
@@ -451,3 +465,7 @@ label,
 @media (min-width: 1101px) {
   .site-footer .footer-grid { grid-template-columns: 1.5fr 1fr 1fr .8fr 1fr; gap: 2rem; }
 }
+
+/* Seasonal snow behind the homepage hero, see Snowfall.jsx */
+.hp-hero { position: relative; isolation: isolate; }
+.hp-snow { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }

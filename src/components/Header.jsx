@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import SantaHat from './SantaHat';
 
 const PHONE_ICON = (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -99,6 +100,7 @@ export default function Header() {
             <div className="container header-container">
                 <Link href="/" className="logo" aria-label="webseite.hamburg Startseite">
                     <img src="/logo_blue_transparent.webp" alt="webseite.hamburg Logo" width="100" height="93" />
+                    <SantaHat />
                 </Link>
 
                 <a href="tel:+4917632194754" className="header-phone-mobile" aria-label="Anrufen: 0176 321 94 754" data-umami-event="phone-call" data-umami-event-location="header-mobile">

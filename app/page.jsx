@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Geist } from 'next/font/google';
 import AutoLinks from '../src/components/AutoLinks';
+import Snowfall from '../src/components/Snowfall';
 import FaqPanel from '../src/components/chatcms/FaqPanel';
 import SiteBuilder from '../src/components/chatcms/SiteBuilder';
 import ShaderBackdrop from '../src/components/shaders/ShaderBackdrop';
@@ -126,6 +127,7 @@ export default function HomePage() {
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
                 <section className="hp-hero">
+                    <Snowfall className="hp-snow" />
                     <div className="hp-hero-grid">
                         <div className="hp-hero-copy">
                             <h1>Webdesign, Software und <span className="sw-nb">KI-Integration</span> aus Hamburg</h1>

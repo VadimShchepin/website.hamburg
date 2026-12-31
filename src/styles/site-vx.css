@@ -169,6 +169,13 @@ h3, h4 {
   pointer-events: none;
 }
 
+/* name next to the bull, only where the navigation leaves room for it */
+.logo-name { display: none; }
+@media (min-width: 1200px) {
+  .header-vx .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-name { display: inline; font-size: 18px; font-weight: 600; letter-spacing: -0.025em; line-height: 1; color: #0a0a0a; white-space: nowrap; }
+}
+
 .header-vx .main-nav {
   gap: 28px;
 }

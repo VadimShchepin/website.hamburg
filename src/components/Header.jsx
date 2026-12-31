@@ -101,6 +101,7 @@ export default function Header() {
                 <Link href="/" className="logo" aria-label="webseite.hamburg Startseite">
                     <img src="/logo_blue_transparent.webp" alt="webseite.hamburg Logo" width="100" height="93" />
                     <SantaHat />
+                    <span className="logo-name" aria-hidden="true">webseite.hamburg</span>
                 </Link>
 
                 <a href="tel:+4917632194754" className="header-phone-mobile" aria-label="Anrufen: 0176 321 94 754" data-umami-event="phone-call" data-umami-event-location="header-mobile">

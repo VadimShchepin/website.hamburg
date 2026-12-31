@@ -10,6 +10,7 @@ import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import { HeroClip } from '../../../src/components/HeroLive';
 import { BUSINESS } from '../../../src/lib/schema';
 
 const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
@@ -89,9 +90,7 @@ export default function WebdesignPage() {
                         <HeroFacts items={[['ab 1.500 €', 'Website-Start'], ['ab 2.900 €', 'Conversion Landingpage'], ['ab 4.500 €', 'Unternehmenswebsite']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-webdesign.svg" alt="Illustration: Browserfenster mit klarer Seitenstruktur und rotem Button, darüber ein Layout-Raster" width="1200" height="900" />
-                        </div>
+                        <HeroClip name="hejzel" client="Steuerberater Marek Hejzel" href="https://stb-hejzel.de/" label="Aufnahme der Website stb-hejzel.de" text="Website auf Deutsch, Polnisch und Englisch" />
                     </div>
                 </div>
             </section>
@@ -111,14 +110,10 @@ export default function WebdesignPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was kostet ein Webdesigner in Hamburg?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p>Eine professionelle Website kostet bei mir <strong>ab 1.500 €</strong> (Website-Start mit bewährtem Layout), <strong>ab 2.900 €</strong> (Conversion Landingpage) oder <strong>ab 4.500 €</strong> (mehrseitige Unternehmenswebsite), jeweils zum Festpreis statt nach Stunden. Sie wird individuell programmiert, ohne Baukasten und ohne gekauftes WordPress-Theme, und erreicht Lighthouse-Werte von 90 bis 100 sowie gute Core Web Vitals. Eine Landingpage ist in 2 bis 3 Wochen fertig, eine mehrseitige Website in 4 bis 6 Wochen.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/webdesign.webp" alt="Naheinstellung: Hände tippen Code auf einer Tastatur vor zwei Monitoren mit Entwicklungsumgebung" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Individuell programmiert statt Theme von der Stange: Jede Entscheidung lässt sich begründen.</figcaption>
-                        </figure>
                     </div>
                 </div>
             </section>

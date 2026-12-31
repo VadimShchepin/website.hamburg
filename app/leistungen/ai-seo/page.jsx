@@ -8,6 +8,8 @@ import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import '../../../src/styles/hero-live.css';
+import AiAsk from '../../../src/components/AiAsk';
 import { BUSINESS } from '../../../src/lib/schema';
 
 export const metadata = {
@@ -81,9 +83,7 @@ export default function AiSeoPage() {
                         <HeroFacts items={[['0 €', 'KI-Kurzanalyse'], ['ab 1.500 €', 'AI Visibility Sprint'], ['ab 600 €/Monat', 'Laufende Betreuung']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-ai-seo.svg" alt="Illustration: Chat-Antwort mit rotem Pfeil auf eine zitierte Website als Quelle" width="1200" height="900" />
-                        </div>
+                        <AiAsk />
                     </div>
                 </div>
             </section>
@@ -103,14 +103,10 @@ export default function AiSeoPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was ist AI SEO (GEO)?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p><strong>AI SEO</strong>, auch <strong>GEO</strong> (Generative Engine Optimization) oder <strong>AEO</strong> (Answer Engine Optimization) genannt, optimiert Inhalte so, dass KI-Systeme wie ChatGPT, Perplexity, Google AI Overviews und Microsoft Copilot ein Unternehmen als Quelle zitieren. Anders als klassisches SEO zielt es nicht auf Platz 1, sondern auf die Nennung in der generierten Antwort. Die wichtigsten Hebel sind klare Definitionen, belegte Statistiken, strukturierte Daten (Schema.org) und für KI-Crawler zugängliche Inhalte.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/ai-seo.webp" alt="Illustration: eine Website in der Mitte, deren Inhalte als Quellenverweise zu mehreren Antwortpanels führen" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Wer als Quelle taugt, wird zitiert: klare Aussagen, belegte Zahlen, sauberes Markup.</figcaption>
-                        </figure>
                     </div>
                 </div>
             </section>

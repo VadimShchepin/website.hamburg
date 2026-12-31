@@ -8,6 +8,7 @@ import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import { HeroChart } from '../../../src/components/HeroLive';
 import { BUSINESS } from '../../../src/lib/schema';
 
 export const metadata = {
@@ -78,9 +79,9 @@ export default function ConversionOptimierungPage() {
                         <HeroFacts items={[['0 €', 'Analyse'], ['ab 2.400 €', 'Umsetzung zum Festpreis']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-conversion.svg" alt="Illustration: Trichter, in den Besucher gehen und aus dem eine rote Anfrage herauskommt" width="1200" height="900" />
-                        </div>
+                        <HeroChart slug="blitz-kontaktklicks" title="Kontaktklicks auf blitz-hamburg.de pro Monat" client="Blitz Hamburg" href="/referenzen/blitz-hamburg"
+                            alt="Säulendiagramm: Klicks auf Anruf, WhatsApp und E-Mail bei Blitz Hamburg. März 2026 57, Juni 24, Juli 83, September 87."
+                            source="Anruf, WhatsApp und E-Mail, alle Kanäle. Quelle: Umami, März bis September 2026." />
                     </div>
                 </div>
             </section>
@@ -101,14 +102,10 @@ export default function ConversionOptimierungPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was ist Conversion-Optimierung?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p><strong>Conversion-Optimierung</strong> (auch CRO, Conversion Rate Optimierung) verbessert das Verhältnis von Besuchern zu Anfragen. Statt mehr Menschen auf die Seite zu holen, sorgt sie dafür, dass mehr der vorhandenen Besucher tatsächlich anrufen, schreiben oder ein Formular abschicken. Die Arbeit besteht aus vier Teilen: Analyse der Nutzerwege, Priorisierung nach Wirkung, Umsetzung und Messung.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/conversion-optimierung.webp" alt="Büro mit Laptop, auf dessen Bildschirm Auswertungen und Kennzahlen zu sehen sind" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Erst messen, wo Besucher abspringen. Dann ändern. In dieser Reihenfolge.</figcaption>
-                        </figure>
                     </div>
                 </div>
             </section>

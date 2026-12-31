@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 // Kostenloser Website-Check, eingesetzt auf /website-check.
@@ -42,9 +42,9 @@ export default function WebsiteCheck({ id = 'check' }) {
     const [data, setData] = useState(null);
     const [checkedUrl, setCheckedUrl] = useState('');
 
-    const runCheck = async (e) => {
-        e.preventDefault();
-        const normalized = normalizeUrl(url);
+    const runCheck = async (e, given) => {
+        e?.preventDefault();
+        const normalized = normalizeUrl(given ?? url);
         if (!normalized) {
             setError('invalid');
             setPhase('error');
@@ -75,6 +75,13 @@ export default function WebsiteCheck({ id = 'check' }) {
             setPhase('error');
         }
     };
+
+    // address handed over from /leistungen/website-audit
+    useEffect(() => {
+        const given = new URLSearchParams(window.location.search).get('website');
+        if (given) { setUrl(given); runCheck(null, given); }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const c = data?.checks;
     const titleOk = c ? c.titleLength >= 30 && c.titleLength <= 65 : false;

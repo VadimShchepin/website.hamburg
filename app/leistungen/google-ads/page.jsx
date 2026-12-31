@@ -8,6 +8,7 @@ import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import { HeroChart } from '../../../src/components/HeroLive';
 import { BUSINESS } from '../../../src/lib/schema';
 
 export const metadata = {
@@ -81,9 +82,9 @@ export default function GoogleAdsPage() {
                         <HeroFacts items={[['ab 700 €', 'Kampagnen-Setup'], ['ab 500 €/Monat', 'Laufende Betreuung'], ['100 %', 'Ihr Konto, Ihre Daten']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-google-ads.svg" alt="Illustration: Suchleiste mit Anzeigenblock, rotes Anzeigen-Label und ein Mauszeiger, der klickt" width="1200" height="900" />
-                        </div>
+                        <HeroChart slug="glsommer-kosten-pro-kontakt" title="Google Ads bei GL Sommer: Kosten je Kontaktaktion in Euro" client="GL Sommer" href="/referenzen/gl-sommer"
+                            alt="Säulendiagramm: Kosten je Kontaktaktion bei GL Sommer. Smart-Kampagne Januar bis März 2026 bis 42 Euro, neue Suchkampagnen ab April 2026 zwischen 7,4 und 13 Euro, im September 2026 23 Euro."
+                            source="Niedriger ist besser. Quelle: Google-Ads-Konto, September 2025 bis September 2026." />
                     </div>
                 </div>
             </section>
@@ -103,14 +104,10 @@ export default function GoogleAdsPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was sind Google Ads?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p><strong>Google Ads</strong> sind bezahlte Anzeigen, die in den Google-Suchergebnissen erscheinen, sobald jemand nach einer passenden Leistung sucht. Abgerechnet wird meist pro Klick (CPC). <strong>Local Services Ads</strong> stehen ganz oben und werden pro Anfrage statt pro Klick bezahlt. Das Kampagnen-Setup kostet ab 700 € einmalig, die laufende Betreuung ab 500 € pro Monat; das Werbebudget läuft separat über Ihr eigenes Google-Konto, sodass Sie jeden Cent sehen.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/google-ads.webp" alt="Illustration: Liste von Suchergebnissen mit rot hervorgehobenem Anzeigenplatz, daneben Gebotsanzeige und Münzstapel" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Der Platz ganz oben wird versteigert. Was er wert ist, entscheidet Ihre Marge, nicht das Gebot.</figcaption>
-                        </figure>
                     </div>
                 </div>
             </section>

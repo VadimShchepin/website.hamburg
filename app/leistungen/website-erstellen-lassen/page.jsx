@@ -4,12 +4,13 @@ import '../../../src/styles/sub-new.css';
 import '../../../src/styles/bands-a.css';
 import AutoLinks from '../../../src/components/AutoLinks';
 import Breadcrumbs from '../../../src/components/Breadcrumbs';
-import HeroFacts from '../../../src/components/HeroFacts';
 import JumpNav from '../../../src/components/JumpNav';
 import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import '../../../src/styles/hero-live.css';
+import ScopePicker from '../../../src/components/ScopePicker';
 import { BUSINESS } from '../../../src/lib/schema';
 
 const sans = Geist({ subsets: ['latin'], variable: '--cp-sans', display: 'swap' });
@@ -126,12 +127,9 @@ export default function WebsiteErstellenLassenPage() {
                         <p className="subpage-intro animate-up">
                             Nach dem Erstgespräch bekommen Sie ein schriftliches Angebot mit Umfang, Preis und Termin. Hier steht, was im Festpreis enthalten ist, was extra kostet und wie Änderungswünsche abgerechnet werden.
                         </p>
-                        <HeroFacts items={[['ab 1.500 €', 'Website-Start'], ['ab 2.900 €', 'Conversion Landingpage'], ['ab 4.500 €', 'Unternehmenswebsite']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-website-erstellen.svg" alt="Illustration: Browserfenster, das aus zwei Hälften zusammengesetzt wird, daneben ein rotes Preisschild" width="1200" height="900" />
-                        </div>
+                        <ScopePicker />
                     </div>
                 </div>
             </section>
@@ -369,7 +367,7 @@ export default function WebsiteErstellenLassenPage() {
                         <h2 className="animate-up">Checkliste: Was Sie vor dem Erstgespräch vorbereiten sollten</h2>
                         <p className="animate-up">Je besser Sie vorbereitet sind, desto schneller kommen wir zu einem konkreten Angebot. Diese Punkte helfen:</p>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <ul className="check-list">
                             <li>Ziel der Website: Anfragen generieren, online verkaufen, Praxis vorstellen, Produkt launchen?</li>
                             <li>Zielgruppe: Wer soll die Website finden und was soll er als nächstes tun?</li>
@@ -378,10 +376,6 @@ export default function WebsiteErstellenLassenPage() {
                             <li>Budget: Grober Rahmen (ab 1.500 € für den Website-Start, ab 2.900 € für eine Landingpage, ab 4.500 € für eine mehrseitige Website).</li>
                             <li>Zeitplan: Gibt es einen konkreten Launch-Termin (Messe, Eröffnung, Kampagne)?</li>
                         </ul>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/website-erstellen-lassen.webp" alt="Aufsicht auf einen aufgeräumten Schreibtisch mit Rechner, Tastatur, Tablet und Notizblock" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Vor dem ersten Entwurf steht die Frage, was die Seite für Ihr Geschäft leisten soll.</figcaption>
-                        </figure>
                     </div>
                     <div className="subpage-sources animate-up">
                         <h2>Quellen</h2>

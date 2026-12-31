@@ -8,6 +8,7 @@ import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import { HeroCheck } from '../../../src/components/HeroLive';
 import { BUSINESS } from '../../../src/lib/schema';
 
 export const metadata = {
@@ -78,9 +79,7 @@ export default function WebsiteAuditPage() {
                         <HeroFacts items={[['0 €', 'Kostenlos, unverbindlich'], ['2 bis 3', 'Werktage bis zum Bericht'], ['30 Min.', 'Gespräch zu den Ergebnissen']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-website-audit.svg" alt="Illustration: Klemmbrett mit Prüfliste, rotem Warndreieck und Tachometer für die Ladezeit" width="1200" height="900" />
-                        </div>
+                        <HeroCheck />
                     </div>
                 </div>
             </section>
@@ -99,14 +98,10 @@ export default function WebsiteAuditPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was ist das Website-Audit?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p>Das <strong>Website-Audit</strong> ist eine kostenlose, unverbindliche Analyse Ihrer Website in vier Bereichen: Performance (Core Web Vitals), SEO, Conversion und Wettbewerb. Sie erhalten innerhalb von <strong>2 bis 3 Werktagen</strong> einen Bericht mit Screenshots, Daten und priorisierten Handlungsempfehlungen, dazu ein 30-minütiges Gespräch. Kein Haken, keine Verpflichtung.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/website-audit.webp" alt="Illustration: Browserfenster auf einem Prüfstand unter einer Lupe, daneben Bewertungsskala und Checkliste" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Ladezeit, Technik, Struktur und Conversion-Pfad, jeweils mit Messwert statt Bauchgefühl.</figcaption>
-                        </figure>
                     </div>
                     <div className="sx-band-text sxa-measure animate-up">
                         <p>Wenn Sie vorher selbst einen ersten Blick werfen wollen: Der <Link href="/website-check">kostenlose Website-Check</Link> prüft Server-Antwortzeit, Komprimierung und die SEO-Grundlagen Ihrer Startseite in rund einer Minute, ohne Anmeldung. Das Audit geht weiter, weil es Ihre Daten aus der Search Console, die Unterseiten und den Weg zur Anfrage einbezieht.</p>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
+import { scopeMessage } from '../../lib/websiteScope';
 import { TOPICS, isEmail, isPhone, topicByKey } from '../../lib/contactTopics';
 import { ArrowIcon, CheckIcon } from './Icons';
 
@@ -23,6 +24,8 @@ export default function ProjectForm({ topic: fixed, location, submitLabel = 'Anf
         if (wanted) setThema(wanted);
         if (website) setValues((v) => ({ ...v, website }));
         if (q.get('pflege') === 'chat') setDetails((d) => ({ ...d, verwaltung: 'Per ChatGPT oder Claude' }));
+        const scope = scopeMessage(q.get('umfang'));
+        if (scope) setValues((v) => ({ ...v, message: scope }));
         const minutes = Number(q.get('minuten'));
         const perWeek = Number(q.get('woche'));
         if (minutes > 0 && perWeek > 0) setValues((v) => ({ ...v, message: `Aufwand heute: ${perWeek} Mal pro Woche, je ${minutes} Minuten.\n` }));

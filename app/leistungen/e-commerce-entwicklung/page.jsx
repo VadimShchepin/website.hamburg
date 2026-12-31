@@ -8,6 +8,7 @@ import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
 import EcomServices from '../../../src/components/EcomServices';
+import { HeroClip } from '../../../src/components/HeroLive';
 import { BUSINESS } from '../../../src/lib/schema';
 
 const SITE_URL = 'https://webseite.hamburg';
@@ -136,14 +137,7 @@ export default function EcommerceEntwicklungPage() {
                                 <span className="ecx-trust-item">{Icon.check} Festpreis vor Projektstart</span>
                             </div>
                         </div>
-                        <div className="ecx-hero-media animate-up">
-                            <img
-                                src="/leistungen/ecommerce/hero-ecommerce.svg"
-                                alt="E-Commerce-Ökosystem: Online-Shop verbunden mit Zahlung, Versand, Analytics, Automatisierung und SEO"
-                                width={1200}
-                                height={720}
-                            />
-                        </div>
+                        <HeroClip name="dybeauty" client="DYBeauty" href="/referenzen/dybeauty" label="Aufnahme des Shops dybeauty.de" text="Shopify-Shop für koreanische Kosmetik" />
                     </div>
                 </div>
             </section>
@@ -334,14 +328,10 @@ export default function EcommerceEntwicklungPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was bedeutet Full-Cycle E-Commerce-Entwicklung?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p>Full-Cycle E-Commerce-Entwicklung heißt, dass ein einziger Dienstleister <strong>alle Phasen eines Online-Shops</strong> übernimmt: Strategie und Beratung, Design, Entwicklung, Texte, Marketing, Automatisierung und die laufende Betreuung. Auf webseite.hamburg übernimmt das <strong>Vadim Shchepin, Webentwickler aus Hamburg mit über 10 Jahren Projekterfahrung</strong>. Sie arbeiten direkt mit ihm, bei zusätzlichem Bedarf kommen geprüfte Spezialisten dazu. Gearbeitet wird herstellerneutral mit Shopify, Shopware 6, WooCommerce und Custom- oder Headless-Plattformen, für neue Shops genauso wie für die Erweiterung bestehender.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/e-commerce-entwicklung.webp" alt="Illustration: Ladengeschäft, Warenkorb, Kartenterminal und Versandpaket als durchgehender Ablauf" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Vom Schaufenster bis zum Paket: Jeder Schritt gehört zum selben System.</figcaption>
-                        </figure>
                     </div>
                     <div className="sx-band-text sxb-measure animate-up">
                         <p>

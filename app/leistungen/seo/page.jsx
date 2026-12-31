@@ -7,6 +7,7 @@ import FaqSection from '../../../src/components/FaqSection';
 import RelatedServices from '../../../src/components/RelatedServices';
 import ServiceCta from '../../../src/components/ServiceCta';
 import ServiceMeta from '../../../src/components/ServiceMeta';
+import { HeroChart } from '../../../src/components/HeroLive';
 import { BUSINESS } from '../../../src/lib/schema';
 
 export const metadata = {
@@ -78,9 +79,9 @@ export default function SeoPage() {
                         <HeroFacts items={[['ab 1.000 €/Monat', 'Lokale SEO-Betreuung'], ['76 %', 'lokaler Handy-Suchen führen zum Besuch'], ['0 €', 'Klickpreis für organische Besucher']]} />
                         <ServiceMeta />
                         </div>
-                        <div className="subpage-hero-media animate-up">
-                            <img src="/leistungen/hero-seo.svg" alt="Illustration: Lupe über einer Suchergebnisliste, das oberste Ergebnis rot hervorgehoben, darunter ein Kartenausschnitt" width="1200" height="900" />
-                        </div>
+                        <HeroChart slug="blitz-organische-klicks" title="Organische Google-Klicks von Blitz Hamburg pro Monat" client="Blitz Hamburg" href="/referenzen/blitz-hamburg"
+                            alt="Säulendiagramm: 24 organische Google-Klicks im April 2026, nach dem Relaunch im Mai 406 im August und 374 im September 2026."
+                            source="Quelle: Google Search Console, Dezember 2025 bis September 2026." />
                     </div>
                 </div>
             </section>
@@ -100,14 +101,10 @@ export default function SeoPage() {
                     <div className="sx-band-head is-solo">
                         <h2 className="animate-up">Was ist lokale SEO?</h2>
                     </div>
-                    <div className="sx-split animate-up">
+                    <div className="animate-up">
                         <div className="subpage-takeaway">
                             <p><strong>Lokale SEO</strong> (lokale Suchmaschinenoptimierung) sorgt dafür, dass ein Unternehmen in der regionalen Google-Suche, in Google Maps und im lokalen 3er-Pack erscheint, wenn Menschen in der Nähe nach einer Leistung suchen. Sie umfasst vier Bausteine: Optimierung des Google-Unternehmensprofils, technisches SEO, lokale Inhalte und den Aufbau von Citations. Bei mir beginnt lokale SEO in Hamburg bei 1.000 € pro Monat.</p>
                         </div>
-                        <figure className="subpage-figure">
-                            <img src="/leistungen/fotos/seo.webp" alt="Bürotisch mit zwei Monitoren, auf denen Diagramme und Kennzahlen zur Websiteleistung zu sehen sind" width="1800" height="760" loading="lazy" decoding="async" />
-                            <figcaption>Sichtbarkeit wird gemessen, nicht behauptet: Rankings, Klicks und Anrufe im Monatsreport.</figcaption>
-                        </figure>
                     </div>
                 </div>
             </section>

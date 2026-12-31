@@ -735,3 +735,5 @@ body:has(.main-nav.nav-open) .cookie-banner { display: none; }
 /* `order` is animatable: with reduced motion the global 0.01ms transition would move the panel one frame late */
 .rt .rt-panel { transition: none !important; }
 @media (max-width: 380px) { .sb-prices li { font-size: .82rem; } .sb-page { padding-inline: .9rem; } }
+
+.hp-price-links { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }

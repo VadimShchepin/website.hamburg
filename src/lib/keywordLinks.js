@@ -29,7 +29,7 @@
 
 export const KEYWORD_LINKS = [
     // Leistungen (commercial pages first: they carry the money terms)
-    { href: '/leistungen/website-erstellen-lassen', phrases: ['Website erstellen lassen', 'Webseite erstellen lassen', 'Homepage erstellen lassen', 'Website erstellen zu lassen', 'Homepage erstellen zu lassen'] },
+    { href: '/leistungen/website-erstellen-lassen', phrases: ['Website erstellen lassen', 'Webseite erstellen lassen', 'Homepage erstellen lassen', 'Website erstellen zu lassen', 'Homepage erstellen zu lassen', 'Website zum Festpreis', 'Webdesign zum Festpreis', 'Homepage zum Festpreis'] },
     { href: '/leistungen/webdesign', phrases: ['Webdesigner in Hamburg', 'Webdesigner aus Hamburg', 'Webentwicklung in Hamburg', 'Webentwickler in Hamburg'] },
     { href: '/', phrases: ['Webdesign in Hamburg', 'Webdesign aus Hamburg', 'Webdesign Hamburg'] },
     { href: '/leistungen/seo', phrases: ['SEO in Hamburg', 'SEO Hamburg', 'SEO-Betreuung', 'Suchmaschinenoptimierung in Hamburg', 'Suchmaschinenoptimierung'] },

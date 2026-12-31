@@ -27,3 +27,27 @@ body .sub-new .subpage-title { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-hei
 body .sub-new :is(h2, .vx-cta h2, .subpage-stat-value, .sp-price-value, .sp-step-num, .related-price, .about-expertise-num) { font-family: var(--cp-sans), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; }
 body .sub-new .sx-band-head::before, body .sub-new .sx-band-head h2::before { content: none; display: none; }
 .sub-new .subpage-figure img { border-radius: 18px !important; }
+
+/* fixed price page: project examples and scope table */
+.sn-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 1.6rem; }
+.sn-project { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+.sn-project img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 18px !important; margin-bottom: .4rem; }
+.sn-project h3 { margin: 0; font-size: 1.3rem; }
+.sn-project p { margin: 0; font-size: 1rem; line-height: 1.55; }
+.sn-project a { margin-top: auto; padding: .5rem 0; color: #0a0a0a; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.sn-after { margin-top: 2rem; }
+.sub-new .sn-table { border-radius: 18px !important; }
+.sub-new .sn-table :is(th, td) { vertical-align: top; }
+@media (max-width: 900px) {
+    .sn-projects { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .sn-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sn-table :is(table, tbody, tr, tbody th, td) { display: block; }
+    .sub-new .sn-table tr { padding: 1rem 1.1rem; border-bottom: 1px solid #e5e5e5; }
+    .sub-new .sn-table tr:last-child { border-bottom: 0; }
+    .sub-new .sn-table :is(tbody th, td) { padding: 0; border: 0; font-size: 1rem; }
+    .sub-new .sn-table td { margin-top: .5rem; }
+    .sn-table td::before { content: attr(data-label) ": "; color: #0a0a0a; font-weight: 600; }
+}
+.sub-new .subpage-takeaway::before { content: none !important; display: none; }

@@ -197,7 +197,7 @@ export default function HomePage() {
                         </div>
                         <div className="hp-main">{directions.map((d) => <ServiceCard key={d.title} s={d} />)}</div>
                         <div className="hp-services hp-marketing">{marketing.map((m) => <ServiceCard key={m.title} s={m} />)}</div>
-                        <p className="cc-fine"><Link href="/leistungen" className="cc-link">Alle Leistungen und Preise</Link></p>
+                        <p className="cc-fine hp-price-links"><Link href="/leistungen" className="cc-link">Alle Leistungen und Preise</Link> <Link href="/leistungen/website-erstellen-lassen" className="cc-link">Website zum Festpreis: was enthalten ist</Link></p>
                     </div>
                 </section>
 

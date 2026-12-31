@@ -306,7 +306,7 @@ export default function WebdesignKostenArticlePage() {
                     Projektstart. Was im Angebot steht, ist der Preis. Meine Referenzen zeigen, was
                     dabei herauskommt: Die <Link href="/referenzen/blitz-hamburg">Website f&uuml;r Blitz Hamburg</Link> erzielte
                     nach dem Launch eine Ladezeit unter 1 Sekunde und steigende Kundenanfragen.
-                    Details zu meinem Angebot finden Sie unter <Link href="/leistungen/website-erstellen-lassen">Website erstellen lassen</Link>.
+                    Was darin enthalten ist und was extra kostet, steht unter <Link href="/leistungen/website-erstellen-lassen">Website erstellen lassen zum Festpreis</Link>.
                 </p>
 
                 <h2>Worauf Sie bei der Agenturwahl achten sollten</h2>

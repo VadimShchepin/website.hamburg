@@ -233,6 +233,9 @@ export default function WebdesignPage() {
                             </ul>
                         </div>
                     </div>
+                    <div className="sx-band-text sxa-measure sn-after animate-up">
+                        <p>Was extra kostet und wie Änderungswünsche abgerechnet werden, steht unter <Link href="/leistungen/website-erstellen-lassen">Website zum Festpreis</Link>.</p>
+                    </div>
                 </div>
             </section>
 

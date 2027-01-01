@@ -169,7 +169,9 @@ export default function MarketingHubPage() {
                     <p>
                         Vadim Shchepin<br />
                         AISEO<br />
-                        Hamburg, Deutschland<br />
+                        Flottbeker Drift 1<br />
+                        22607 Hamburg<br />
+                        Deutschland<br />
                         E-Mail: <a href="mailto:hallo@webseite.hamburg">hallo@webseite.hamburg</a><br />
                         Telefon: <a href="tel:+4917632194754">+49 176 321 94 754</a>
                     </p>

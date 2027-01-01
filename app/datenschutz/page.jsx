@@ -35,7 +35,7 @@ export default function DatenschutzPage() {
                     <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie personlich identifiziert werden können.</p>
 
                     <h2 style={{ marginTop: '2rem' }}>2. Verantwortliche Stelle</h2>
-                    <p>Vadim Shchepin<br />AISEO<br />Hamburg, Deutschland<br />E-Mail: hallo@webseite.hamburg<br />Telefon: +49 176 321 94 754</p>
+                    <p>Vadim Shchepin<br />Flottbeker Drift 1<br />22607 Hamburg<br />Deutschland<br />E-Mail: hallo@webseite.hamburg<br />Telefon: +49 176 321 94 754</p>
 
                     <h2 style={{ marginTop: '2rem' }}>3. Datenerfassung auf dieser Website</h2>
                     <h3>Kontaktformular</h3>

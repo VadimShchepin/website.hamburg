@@ -30,8 +30,8 @@ export default function ImpressumPage() {
             </section>
             <section className="section">
                 <div className="container" style={{ maxWidth: 720 }}>
-                    <h2>Angaben gemass &sect; 5 DDG</h2>
-                    <p>Vadim Shchepin<br />AISEO<br />Hamburg, Deutschland</p>
+                    <h2>Angaben gem&auml;&szlig; &sect; 5 DDG</h2>
+                    <p>Vadim Shchepin<br />Einzelunternehmer<br />Flottbeker Drift 1<br />22607 Hamburg<br />Deutschland</p>
 
                     <h2 style={{ marginTop: '2rem' }}>Kontakt</h2>
                     <p>
@@ -46,10 +46,10 @@ export default function ImpressumPage() {
                     <p>41/229/05131</p>
 
                     <h2 style={{ marginTop: '2rem' }}>Verantwortlich für den Inhalt nach &sect; 18 Abs. 2 MStV</h2>
-                    <p>Vadim Shchepin<br />Hamburg, Deutschland</p>
+                    <p>Vadim Shchepin<br />Flottbeker Drift 1<br />22607 Hamburg<br />Deutschland</p>
 
-                    <h2 style={{ marginTop: '2rem' }}>EU-Streitschlichtung</h2>
-                    <p>Die Europaische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Unsere E-Mail-Adresse finden Sie oben im Impressum. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+                    <h2 style={{ marginTop: '2rem' }}>Verbraucherstreitbeilegung</h2>
+                    <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
                 </div>
             </section>
         </>
